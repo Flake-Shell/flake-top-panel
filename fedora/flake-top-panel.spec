@@ -3,7 +3,7 @@
 
 Name:           %{app_name}
 Version:        %{app_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An integrated top bar that brings the look of Illogical Impulse
 # The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
@@ -78,6 +78,9 @@ timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
+* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-2
+- Fixed Ubuntu 26.04 build.
+
 * Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.1-1
 - Fixed the issue that caused crash by module `Chameleon` is NOT found on some GXDE installations.
 - Added *Post Installation Manual for Running Husky Panel on GXDE*
