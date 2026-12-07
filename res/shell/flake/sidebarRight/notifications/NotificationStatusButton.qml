@@ -1,0 +1,54 @@
+// SPDX-FileCopyrightText: end-4 and the dots-hyprland contributors <https://github.com/end-4/dots-hyprland>
+// SPDX-FileCopyrightText: 2026 MarcusPy827
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// See NOTICE.md in the shell directory.
+
+import flake.common
+import flake.common.widgets
+import QtQuick
+import QtQuick.Layouts
+
+GroupButton {
+    id: button
+    property string buttonIcon: ""
+    property string buttonText: ""
+
+    baseHeight: 36
+    baseWidth: content.implicitWidth + 46
+    clickedWidth: baseWidth + 6
+
+    buttonRadius: baseHeight / 2
+    buttonRadiusPressed: Appearance.rounding.small
+    colBackground: Appearance.colors.colLayer2
+    colBackgroundHover: Appearance.colors.colLayer2Hover
+    colBackgroundActive: Appearance.colors.colLayer2Active
+    property color colText: toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1
+
+    contentItem: Item {
+        id: content
+        anchors.fill: parent
+        implicitWidth: contentRowLayout.implicitWidth
+        implicitHeight: contentRowLayout.implicitHeight
+        RowLayout {
+            id: contentRowLayout
+            anchors.centerIn: parent
+            spacing: 5
+            MaterialSymbol {
+                visible: buttonIcon !== ""
+                text: buttonIcon
+                iconSize: Appearance.font.pixelSize.huge
+                color: button.colText
+            }
+            StyledText {
+                visible: buttonText !== ""
+                text: buttonText
+                font.pixelSize: Appearance.font.pixelSize.small
+                color: button.colText
+            }
+        }
+    }
+
+}

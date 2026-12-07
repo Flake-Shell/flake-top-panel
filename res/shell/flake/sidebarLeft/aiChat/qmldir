@@ -1,0 +1,10 @@
+module flake.sidebarLeft.aiChat
+AiMessage 1.0 AiMessage.qml
+AiMessageControlButton 1.0 AiMessageControlButton.qml
+AnnotationSourceButton 1.0 AnnotationSourceButton.qml
+AttachedFileIndicator 1.0 AttachedFileIndicator.qml
+CodeHighlighter 1.0 CodeHighlighter.qml
+MessageCodeBlock 1.0 MessageCodeBlock.qml
+MessageTextBlock 1.0 MessageTextBlock.qml
+MessageThinkBlock 1.0 MessageThinkBlock.qml
+SearchQueryButton 1.0 SearchQueryButton.qml

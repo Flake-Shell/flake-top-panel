@@ -1,0 +1,63 @@
+// SPDX-FileCopyrightText: end-4 and the dots-hyprland contributors <https://github.com/end-4/dots-hyprland>
+// SPDX-FileCopyrightText: 2026 MarcusPy827
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// See NOTICE.md in the shell directory.
+
+pragma Singleton
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Flake.Runtime
+import flake.common.models.hyprland
+Singleton {
+    id: root
+
+    readonly property string shaderPath: Shell.shellPath("services/hyprlandAntiFlashbangShader/anti-flashbang.glsl")
+    readonly property string weakShaderPath: Shell.shellPath("services/hyprlandAntiFlashbangShader/anti-flashbang-weak.glsl")
+    property bool enabled: confOpt.value == shaderPath || weak
+    property bool weak: confOpt.value == weakShaderPath
+
+    function enable() {
+        HyprlandConfig.setMany({
+            "decoration:screen_shader": root.shaderPath,
+            "debug:damage_tracking": 1, // Turn off dmg tracking to prevent weird flashes. 1 = monitor only
+        });
+    }
+
+    function enableWeak() {
+        HyprlandConfig.setMany({
+            "decoration:screen_shader": root.weakShaderPath,
+            "debug:damage_tracking": 1,
+        });
+    }
+
+    function disable() {
+        HyprlandConfig.resetMany([
+            "decoration:screen_shader",
+            "debug:damage_tracking"
+        ]);
+    }
+
+    function toggle() {
+        if (root.enabled) disable()
+        else enable()
+    }
+
+    function cycle() {
+        if (!enabled) {
+            enableWeak();
+        } else if (weak) {
+            enable();
+        } else {
+            disable();
+        }
+    }
+    
+    HyprlandConfigOption {
+        id: confOpt
+        key: "decoration:screen_shader"
+    }
+}
