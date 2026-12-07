@@ -5,6 +5,7 @@
 // QML API the shell expects. It contains no Quickshell code.
 
 import QtQuick
+import Flake.Runtime
 
 // An image sized by a single implicitSize, for icons.
 Item {
@@ -33,8 +34,8 @@ Item {
         // Rendered at the size it is shown at; mipmaps would only blur it.
         mipmap: false
         sourceSize {
-            width: Math.ceil(Math.max(root.width, root.implicitSize, 16) * Screen.devicePixelRatio)
-            height: Math.ceil(Math.max(root.height, root.implicitSize, 16) * Screen.devicePixelRatio)
+            width: Math.ceil(Math.max(root.width, root.implicitSize, 16) * PixelRatio.value)
+            height: Math.ceil(Math.max(root.height, root.implicitSize, 16) * PixelRatio.value)
         }
     }
 }

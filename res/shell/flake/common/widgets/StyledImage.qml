@@ -32,7 +32,7 @@ Image {
     }
 
     sourceSize: {
-        const dpr = Screen.devicePixelRatio || 1;
+        const dpr = PixelRatio.value;
         return Qt.size(width * dpr, height * dpr);
     }
 }

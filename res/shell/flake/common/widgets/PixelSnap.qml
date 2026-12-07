@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import Flake.Runtime
 
 /**
  * Moves `target` by less than a device pixel so that it starts on one.
@@ -21,7 +22,7 @@ Item {
         const window = root.Window.window;
         if (!root.target || !window)
             return;
-        const dpr = Screen.devicePixelRatio || 1;
+        const dpr = root.PixelRatio.value;
         const scene = root.target.mapToItem(null, 0, 0);
         // Where the target would be without the shift.
         const x = (scene.x - root.translate.x) * dpr;

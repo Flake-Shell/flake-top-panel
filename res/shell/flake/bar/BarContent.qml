@@ -121,8 +121,7 @@ Item { // Bar content region
             const centered = (parent.width - width) / 2;
             const roomForRight = parent.width - rightSectionRowLayout.implicitWidth - width;
             const x = Math.max(0, Math.min(centered, roomForRight));
-            const dpr = Screen.devicePixelRatio || 1;
-            return Math.round(x * dpr) / dpr;
+            return PixelRatio.snap(x);
         }
         spacing: 4
 

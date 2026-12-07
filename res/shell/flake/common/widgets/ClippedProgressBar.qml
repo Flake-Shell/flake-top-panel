@@ -11,6 +11,7 @@ import flake.common
 import flake.common.functions
 import flake.common.widgets
 import QtQuick
+import Flake.Runtime
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
@@ -40,7 +41,7 @@ ProgressBar {
     // The smallest whole length from `length` that is also whole in device
     // pixels (30 becomes 32 at 125%).
     function alignedLength(length) {
-        const dpr = Screen.devicePixelRatio || 1;
+        const dpr = root.PixelRatio.value;
         for (let n = Math.ceil(length); n < length + 8; n++) {
             if (Math.abs(n * dpr - Math.round(n * dpr)) < 0.01)
                 return n;

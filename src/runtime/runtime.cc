@@ -47,6 +47,7 @@
 #include "src/runtime/models.h"
 #include "src/runtime/mpris.h"
 #include "src/runtime/notifications.h"
+#include "src/runtime/pixel_ratio.h"
 #include "src/runtime/panel_window.h"
 #include "src/runtime/process.h"
 #include "src/runtime/scope.h"
@@ -160,6 +161,7 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Uncreatable<Toplevel>(kRuntime, "Toplevel");
   Uncreatable<DesktopEntry>(kRuntime, "DesktopEntry");
   Uncreatable<DesktopAction>(kRuntime, "DesktopAction");
+  Uncreatable<PixelRatio>(kRuntime, "PixelRatio");
   Uncreatable<AudioNode>(kRuntime, "PwNode");
   Uncreatable<AudioNodeAudio>(kRuntime, "AudioNodeAudio");
   Uncreatable<frontend::TrayIconItem>(kRuntime, "SystemTrayItem");
