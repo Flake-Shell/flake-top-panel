@@ -18,6 +18,7 @@
 #ifndef SRC_RUNTIME_NOTIFICATIONS_H_
 #define SRC_RUNTIME_NOTIFICATIONS_H_
 
+#include <QDateTime>
 #include <QHash>
 #include <QImage>
 #include <QObject>
@@ -211,6 +212,9 @@ class NotificationServer : public QObject, public QQmlParserStatus {
   ObjectListModel* TrackedNotifications() const { return tracked_; }
   bool Active() const { return active_; }
 
+  /** Deletes saved notification images whose URL @p keep does not list. */
+  Q_INVOKABLE void pruneImages(const QStringList& keep);
+
   void OnTrackedChanged(Notification* notification);
   void Close(Notification* notification, int reason);
   void InvokeAction(Notification* notification, const QString& action);
@@ -247,6 +251,7 @@ class NotificationServer : public QObject, public QQmlParserStatus {
   bool persistence_supported_ = false;
   bool inline_reply_supported_ = false;
   bool keep_on_reload_ = true;
+  QDateTime started_;
 };
 
 }  // namespace runtime

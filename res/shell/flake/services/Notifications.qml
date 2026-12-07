@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; keeps
+// notification images on disk.
 // See NOTICE.md in the shell directory.
 
 pragma Singleton
@@ -283,12 +284,14 @@ Singleton {
                     "appIcon": notif.appIcon,
                     "appName": notif.appName,
                     "body": notif.body,
-                    "image": notif.image,
+                    // image://notifimage/ images lived in memory: gone, or by now another notification's.
+                    "image": (notif.image ?? "").startsWith("image://notifimage/") ? "" : notif.image,
                     "summary": notif.summary,
                     "time": notif.time,
                     "urgency": notif.urgency,
                 });
             });
+            notifServer.pruneImages(root.list.map((notif) => notif.image));
             // Find largest notificationId
             let maxId = 0
             root.list.forEach((notif) => {

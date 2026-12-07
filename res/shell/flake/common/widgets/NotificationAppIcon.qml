@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; guesses
+// the icon of apps that send their name as the icon.
 // See NOTICE.md in the shell directory.
 
 import flake.common
 import flake.common.functions
+import flake.services
 import Qt5Compat.GraphicalEffects
 import QtQuick
 import Flake.Runtime
@@ -16,6 +18,8 @@ import Flake.Runtime
 MaterialShape { // App icon
     id: root
     property var appIcon: ""
+    // Apps often send their name ("Mailspring") rather than an icon name.
+    readonly property string appIconSource: appIcon == "" ? "" : Shell.iconPath(AppSearch.guessIcon(appIcon), "image-missing")
     property var summary: ""
     property var urgency: NotificationUrgency.Normal
     property bool isUrgent: urgency === NotificationUrgency.Critical
@@ -61,7 +65,7 @@ MaterialShape { // App icon
             id: appIconImage
             implicitSize: root.appIconSize
             asynchronous: true
-            source: Shell.iconPath(root.appIcon, "image-missing")
+            source: root.appIconSource
         }
     }
     Loader {
@@ -98,7 +102,7 @@ MaterialShape { // App icon
                 sourceComponent: IconImage {
                     implicitSize: root.smallAppIconSize
                     asynchronous: true
-                    source: Shell.iconPath(root.appIcon, "image-missing")
+                    source: root.appIconSource
                 }
             }
         }

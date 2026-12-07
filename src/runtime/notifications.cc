@@ -20,7 +20,12 @@
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QCryptographicHash>
+#include <QDir>
 #include <QFileInfo>
+#include <QSaveFile>
+#include <QSet>
+#include <QStandardPaths>
 #include <QUrl>
 
 #include "absl/log/log.h"
@@ -65,6 +70,36 @@ QString ImageUrl(const QString& path) {
   if (path.startsWith('/')) return QUrl::fromLocalFile(path).toString();
   if (path.contains(QLatin1String("://"))) return path;
   return QStringLiteral("image://icon/") + path;
+}
+
+// Where image-data hints are kept, so that the shell's saved notification
+// list still shows them after a restart.
+QString ImageDir() {
+  return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) +
+    QStringLiteral("/notifications/images");
+}
+
+// Saves `image` under a name made from its contents (apps send the same
+// avatar again and again) and returns its file URL, or an empty string.
+QString SaveImage(const QImage& image) {
+  QCryptographicHash hash(QCryptographicHash::Sha1);
+  hash.addData(QByteArrayView(reinterpret_cast<const char*>(
+    image.constBits()), image.sizeInBytes()));
+  hash.addData(QStringLiteral("%1x%2:%3").arg(image.width())
+    .arg(image.height()).arg(image.format()).toUtf8());
+  const QString dir = ImageDir();
+  const QString path = dir + QLatin1Char('/') +
+    QString::fromLatin1(hash.result().toHex()) + QStringLiteral(".png");
+  if (!QFileInfo::exists(path)) {
+    QSaveFile file(path);
+    if (!QDir().mkpath(dir) || !file.open(QIODevice::WriteOnly) ||
+        !image.save(&file, "PNG") || !file.commit()) {
+      LOG(WARNING) << absl::StrCat("Could not save a notification image to ",
+        path.toStdString());
+      return QString();
+    }
+  }
+  return QUrl::fromLocalFile(path).toString();
 }
 
 }  // namespace
@@ -124,9 +159,13 @@ void Notification::Update(const QString& app_name, const QString& app_icon,
   for (const char* key : {"image-data", "image_data", "icon_data"}) {
     const QImage image = DecodeImageData(hints.value(QLatin1String(key)));
     if (!image.isNull()) {
-      NotificationImageProvider::Instance()->Store(id_, image);
-      image_ = QStringLiteral("image://notifimage/%1/%2").arg(id_)
-        .arg(++image_revision_);
+      image_ = SaveImage(image);
+      if (image_.isEmpty()) {
+        // Shown while the notification lives, but lost on restart.
+        NotificationImageProvider::Instance()->Store(id_, image);
+        image_ = QStringLiteral("image://notifimage/%1/%2").arg(id_)
+          .arg(++image_revision_);
+      }
       break;
     }
   }
@@ -202,7 +241,39 @@ QImage NotificationImageProvider::requestImage(const QString& id, QSize* size,
 /* ---------- NotificationServer ---------- */
 
 NotificationServer::NotificationServer(QObject* parent)
-    : QObject(parent), tracked_(new ObjectListModel(this)) {}
+    : QObject(parent), tracked_(new ObjectListModel(this)),
+      started_(QDateTime::currentDateTime()) {}
+
+
+/**
+ * @brief Deletes the saved notification images that @p keep does not list.
+ *
+ * @details Images saved since the server started are kept too: their
+ *          notifications may not be in the shell's list yet.
+ * @param keep (QStringList) Image URLs still in use.
+ */
+
+void NotificationServer::pruneImages(const QStringList& keep) {
+  QSet<QString> used;
+  for (const QString& url : keep) {
+    const QUrl parsed(url);
+    if (parsed.isLocalFile()) used.insert(parsed.toLocalFile());
+  }
+  QDir dir(ImageDir());
+  int removed = 0;
+  for (const QFileInfo& file : dir.entryInfoList({QStringLiteral("*.png")},
+      QDir::Files)) {
+    if (used.contains(file.absoluteFilePath()) ||
+        file.lastModified() >= started_) {
+      continue;
+    }
+    if (QFile::remove(file.absoluteFilePath())) ++removed;
+  }
+  if (removed > 0) {
+    LOG(INFO) << absl::StrCat("Removed ", removed,
+      " unused notification images.");
+  }
+}
 
 NotificationServer::~NotificationServer() {
   if (active_) {
