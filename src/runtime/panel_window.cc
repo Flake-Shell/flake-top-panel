@@ -56,6 +56,8 @@ QRegion Region::Compute() const {
 ShellWindow::ShellWindow(QWindow* parent) : QQuickWindow(parent) {
   setColor(Qt::transparent);
   setFlag(Qt::FramelessWindowHint);
+  connect(this, &QQuickWindow::frameSwapped, this,
+    &ShellWindow::framePresented, Qt::QueuedConnection);
 }
 
 void ShellWindow::classBegin() {}

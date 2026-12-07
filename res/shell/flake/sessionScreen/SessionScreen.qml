@@ -22,9 +22,15 @@ Scope {
     id: root
     property var focusedScreen: Shell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
 
+    LayerReveal {
+        id: reveal
+        open: GlobalStates.sessionOpen
+        window: sessionLoader.item
+    }
+
     Loader {
         id: sessionLoader
-        active: GlobalStates.sessionOpen
+        active: reveal.shown
         onActiveChanged: {
             if (sessionLoader.active)
                 SessionWarnings.refresh();
@@ -52,7 +58,12 @@ Scope {
             layerNamespace: "flakeshell:session"
             layer: WlrLayer.Overlay
             keyboardFocus: WlrKeyboardFocus.Exclusive
-            color: ColorUtils.transparentize(Appearance.m3colors.m3background, Appearance.m3colors.darkmode ? 0.05 : 0.12)
+            color: "transparent"
+            Rectangle {
+                anchors.fill: parent
+                color: ColorUtils.transparentize(Appearance.m3colors.m3background, Appearance.m3colors.darkmode ? 0.05 : 0.12)
+                opacity: reveal.progress
+            }
 
             anchors {
                 top: true
@@ -73,6 +84,8 @@ Scope {
 
             ColumnLayout { // Content column
                 id: contentColumn
+                opacity: reveal.fade
+                scale: reveal.popScale
                 anchors.centerIn: parent
                 spacing: 15
 

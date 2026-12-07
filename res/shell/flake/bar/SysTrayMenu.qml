@@ -42,20 +42,33 @@ PopupWindow {
         return result + popupBackground.padding * 2 + root.padding * 2;
     }
 
+    LayerReveal {
+        id: reveal
+        window: root
+        onClosed: {
+            root.visible = false;
+            while (stackView.depth > 1)
+                stackView.pop();
+            root.menuClosed();
+        }
+    }
+
     function open() {
+        reveal.open = true;
         root.visible = true;
         root.menuOpened(root);
     }
 
     function close() {
-        root.visible = false;
-        while (stackView.depth > 1)
-            stackView.pop();
-        root.menuClosed();
+        reveal.open = false;
     }
 
     MouseArea {
         anchors.fill: parent
+        scale: reveal.popScale
+        transformOrigin: Config.options.bar.vertical
+            ? (Config.options.bar.bottom ? Item.Right : Item.Left)
+            : (Config.options.bar.bottom ? Item.Bottom : Item.Top)
         acceptedButtons: Qt.BackButton | Qt.RightButton
         onPressed: event => {
             if ((event.button === Qt.BackButton || event.button === Qt.RightButton) && stackView.depth > 1)
@@ -85,14 +98,10 @@ PopupWindow {
             border.color: Appearance.colors.colLayer0Border
             clip: true
 
-            opacity: 0
-            Component.onCompleted: opacity = 1
+            opacity: reveal.fade
             implicitWidth: stackView.implicitWidth + popupBackground.padding * 2
             implicitHeight: stackView.implicitHeight + popupBackground.padding * 2
 
-            Behavior on opacity {
-                animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-            }
             Behavior on implicitHeight {
                 animation: Appearance.animation.elementResize.numberAnimation.createObject(this)
             }

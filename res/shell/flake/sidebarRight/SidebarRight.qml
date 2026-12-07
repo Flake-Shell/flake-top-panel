@@ -9,6 +9,7 @@
 import flake
 import flake.services
 import flake.common
+import flake.common.widgets
 import QtQuick
 import Flake.Runtime
 
@@ -18,9 +19,15 @@ Scope {
     id: root
     property int sidebarWidth: Appearance.sizes.sidebarWidth
 
+    LayerReveal {
+        id: reveal
+        open: GlobalStates.sidebarRightOpen
+        window: panelWindow
+    }
+
     PanelWindow {
         id: panelWindow
-        visible: GlobalStates.sidebarRightOpen
+        visible: reveal.shown
 
         function hide() {
             GlobalStates.sidebarRightOpen = false;
@@ -56,7 +63,7 @@ Scope {
 
         Loader {
             id: sidebarContentLoader
-            active: GlobalStates.sidebarRightOpen || Config?.options.sidebar.keepRightSidebarLoaded
+            active: reveal.shown || Config?.options.sidebar.keepRightSidebarLoaded
             anchors {
                 fill: parent
                 margins: Appearance.sizes.hyprlandGapsOut
@@ -64,6 +71,9 @@ Scope {
             }
             width: sidebarWidth - Appearance.sizes.hyprlandGapsOut - Appearance.sizes.elevationMargin
             height: parent.height - Appearance.sizes.hyprlandGapsOut * 2
+            transform: Translate {
+                x: (1 - reveal.progress) * (sidebarContentLoader.width + Appearance.sizes.hyprlandGapsOut)
+            }
 
             focus: GlobalStates.sidebarRightOpen
             Keys.onPressed: event => {

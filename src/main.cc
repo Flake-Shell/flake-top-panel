@@ -114,6 +114,10 @@ int main(int argc, char *argv[]) {
       "Enforcing the native Wayland QPA backend.");
   }
 
+  if (!qEnvironmentVariableIsSet("QSG_USE_SIMPLE_ANIMATION_DRIVER")) {
+    qputenv("QSG_USE_SIMPLE_ANIMATION_DRIVER", "1");
+  }
+
   // The shell styles every control itself.
   qputenv("QT_QPA_PLATFORMTHEME", "");
   QQuickStyle::setStyle(QStringLiteral("Basic"));

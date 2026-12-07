@@ -22,6 +22,12 @@ Scope { // Scope
     property Component contentComponent: SidebarLeftContent {}
     property Item sidebarContent
 
+    LayerReveal {
+        id: reveal
+        open: GlobalStates.sidebarLeftOpen
+        window: sidebarLoader.item
+    }
+
     function toggleDetach() {
         root.detach = !root.detach;
     }
@@ -93,7 +99,8 @@ Scope { // Scope
         
         sourceComponent: PanelWindow { // Window
             id: panelWindow
-            visible: GlobalStates.sidebarLeftOpen
+            visible: reveal.shown
+            readonly property real slideOffset: -(1 - reveal.progress) * (sidebarLeftBackground.width + Appearance.sizes.hyprlandGapsOut)
             
             property bool extend: false
             property real sidebarWidth: panelWindow.extend ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth
@@ -141,6 +148,7 @@ Scope { // Scope
             StyledRectangularShadow {
                 target: sidebarLeftBackground
                 radius: sidebarLeftBackground.radius
+                transform: Translate { x: panelWindow.slideOffset }
             }
             Rectangle {
                 id: sidebarLeftBackground
@@ -154,6 +162,7 @@ Scope { // Scope
                 border.width: 1
                 border.color: Appearance.colors.colLayer0Border
                 radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
+                transform: Translate { x: panelWindow.slideOffset }
 
                 Behavior on width {
                     animation: Appearance.animation.elementMove.numberAnimation.createObject(this)

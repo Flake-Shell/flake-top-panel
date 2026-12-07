@@ -250,6 +250,14 @@ class ShellWindow : public QQuickWindow, public QQmlParserStatus {
   void screenObjectChanged();
   void maskChanged();
   void focusableChanged();
+  /**
+   * @brief A frame of this window was handed to the compositor.
+   * @details Unlike QQuickWindow::frameSwapped, which the threaded render
+   *          loop emits on the render thread, this one is delivered on the
+   *          GUI thread, so QML can react to it. Opening animations wait for
+   *          it, so that they do not start before anything is on screen.
+   */
+  void framePresented();
 
  protected:
   bool IsCompleted() const { return completed_; }

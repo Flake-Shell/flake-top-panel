@@ -99,9 +99,22 @@ Scope {
         }
     }
 
+    LayerReveal {
+        id: reveal
+        open: GlobalStates.osdVolumeOpen
+        window: osdLoader.item
+    }
+
     Loader {
         id: osdLoader
-        active: GlobalStates.osdVolumeOpen
+        active: false
+        Connections {
+            target: reveal
+            function onShownChanged() {
+                if (reveal.shown)
+                    osdLoader.active = true;
+            }
+        }
 
         sourceComponent: PanelWindow {
             id: osdRoot
@@ -133,11 +146,14 @@ Scope {
 
             implicitWidth: columnLayout.implicitWidth
             implicitHeight: columnLayout.implicitHeight
-            visible: osdLoader.active
+            visible: reveal.shown
 
             ColumnLayout {
                 id: columnLayout
                 anchors.horizontalCenter: parent.horizontalCenter
+                opacity: reveal.fade
+                scale: reveal.popScale
+                transformOrigin: Config.options.bar.bottom ? Item.Bottom : Item.Top
 
                 Item {
                     id: osdValuesWrapper

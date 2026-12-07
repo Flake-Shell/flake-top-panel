@@ -21,6 +21,7 @@ FlowButtonGroup 1.0 FlowButtonGroup.qml
 FocusedScrollMouseArea 1.0 FocusedScrollMouseArea.qml
 GroupButton 1.0 GroupButton.qml
 KeyboardKey 1.0 KeyboardKey.qml
+LayerReveal 1.0 LayerReveal.qml
 MaskMultiEffect 1.0 MaskMultiEffect.qml
 MaterialLoadingIndicator 1.0 MaterialLoadingIndicator.qml
 MaterialShape 1.0 MaterialShape.qml
