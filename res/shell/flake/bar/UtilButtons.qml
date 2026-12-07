@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
+// screen snip opens the shell's own region selector.
 // See NOTICE.md in the shell directory.
 
 import flake
@@ -32,7 +33,7 @@ Item {
             visible: Config.options.bar.utilButtons.showScreenSnip
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Shell.execDetached(["qs", "-p", Shell.shellPath(""), "ipc", "call", "region", "screenshot"]);
+                onClicked: GlobalStates.regionSelectorOpen = true
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 1

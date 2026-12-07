@@ -1,0 +1,5 @@
+module flake.regionSelector
+CursorGuide 1.0 CursorGuide.qml
+RectCornersSelectionDetails 1.0 RectCornersSelectionDetails.qml
+RegionSelection 1.0 RegionSelection.qml
+RegionSelector 1.0 RegionSelector.qml

@@ -14,6 +14,8 @@ import flake.services
 import flake.bar
 import flake.notificationPopup
 import flake.onScreenDisplay
+import flake.onScreenKeyboard
+import flake.regionSelector
 import flake.sessionScreen
 import flake.sidebarLeft
 import flake.sidebarRight
@@ -33,6 +35,8 @@ Scope {
     PanelLoader { sourceComponent: Bar {} }
     PanelLoader { sourceComponent: NotificationPopup {} }
     PanelLoader { sourceComponent: OnScreenDisplay {} }
+    PanelLoader { sourceComponent: OnScreenKeyboard {} }
+    PanelLoader { sourceComponent: RegionSelector {} }
     PanelLoader { sourceComponent: SessionScreen {} }
     PanelLoader { sourceComponent: SidebarLeft {} }
     PanelLoader { sourceComponent: SidebarRight {} }

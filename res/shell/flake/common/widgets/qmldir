@@ -11,6 +11,7 @@ Colorizer 1.0 Colorizer.qml
 ConfigSwitch 1.0 ConfigSwitch.qml
 ContentSubsectionLabel 1.0 ContentSubsectionLabel.qml
 CustomIcon 1.0 CustomIcon.qml
+DashedBorder 1.0 DashedBorder.qml
 DialogButton 1.0 DialogButton.qml
 DialogListItem 1.0 DialogListItem.qml
 DragManager 1.0 DragManager.qml
@@ -71,6 +72,7 @@ StyledToolTipContent 1.0 StyledToolTipContent.qml
 Toolbar 1.0 Toolbar.qml
 ToolbarTabBar 1.0 ToolbarTabBar.qml
 ToolbarTabButton 1.0 ToolbarTabButton.qml
+VerticalButtonGroup 1.0 VerticalButtonGroup.qml
 WavyLine 1.0 WavyLine.qml
 WindowDialog 1.0 WindowDialog.qml
 WindowDialogButtonRow 1.0 WindowDialogButtonRow.qml

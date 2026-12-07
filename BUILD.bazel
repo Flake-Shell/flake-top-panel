@@ -47,6 +47,22 @@ _WLR_FOREIGN_TOPLEVEL = qt_wayland_client_protocol(
     protocol = "protocols/wlr-foreign-toplevel-management-unstable-v1.xml",
 )
 
+# The on-screen keyboard types through it.
+_VIRTUAL_KEYBOARD = qt_wayland_client_protocol(
+    name = "virtual_keyboard",
+    build_macro = "QT_BUILD_FLAKE_TOP_PANEL_LIB",
+    protocol = "protocols/virtual-keyboard-unstable-v1.xml",
+)
+
+# The region selector freezes the screen with it.
+_WLR_SCREENCOPY = qt_wayland_client_protocol(
+    name = "wlr_screencopy",
+    build_macro = "QT_BUILD_FLAKE_TOP_PANEL_LIB",
+    protocol = "protocols/wlr-screencopy-unstable-v1.xml",
+)
+
+_PROTOCOLS = [_WLR_FOREIGN_TOPLEVEL, _VIRTUAL_KEYBOARD, _WLR_SCREENCOPY]
+
 qt_rcc(
     name = "resources",
     srcs = glob([
@@ -64,8 +80,8 @@ qt_cc_library(
             "src/main.cc",
             "src/**/*_test.cc",
         ],
-    ) + _WLR_FOREIGN_TOPLEVEL.srcs,
-    hdrs = glob(["src/**/*.h"]) + _WLR_FOREIGN_TOPLEVEL.hdrs,
+    ) + [src for p in _PROTOCOLS for src in p.srcs],
+    hdrs = glob(["src/**/*.h"]) + [hdr for p in _PROTOCOLS for hdr in p.hdrs],
     moc_hdrs = glob(["src/**/*.h"]),
     deps = [
         "@abseil-cpp//absl/container:flat_hash_map",

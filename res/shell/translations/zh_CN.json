@@ -719,5 +719,6 @@
   "Move left": "左移",
   "Pin to Start": "固定到“开始”屏幕",
   "Pin": "固定",
-  "Unpin": "取消固定"
+  "Unpin": "取消固定",
+  "Drag to copy a region, click to copy the screen": "拖动以复制区域，单击以复制整个屏幕"
 }

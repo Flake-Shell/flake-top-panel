@@ -22,6 +22,7 @@ singleton LatexRenderer 1.0 LatexRenderer.qml
 singleton MprisController 1.0 MprisController.qml
 singleton Network 1.0 Network.qml
 singleton Notifications 1.0 Notifications.qml
+singleton Osk 1.0 Osk.qml
 singleton ResourceUsage 1.0 ResourceUsage.qml
 singleton SessionWarnings 1.0 SessionWarnings.qml
 singleton SongRec 1.0 SongRec.qml

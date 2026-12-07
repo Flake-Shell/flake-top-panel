@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
+// screen snip opens the shell's own region selector.
 // See NOTICE.md in the shell directory.
 
 import QtQuick
@@ -28,7 +29,7 @@ QuickToggleModel {
         interval: 300
         repeat: false
         onTriggered: {
-            Shell.execDetached(["qs", "-p", Shell.shellPath(""), "ipc", "call", "region", "screenshot"]);
+            GlobalStates.regionSelectorOpen = true;
         }
     }
 

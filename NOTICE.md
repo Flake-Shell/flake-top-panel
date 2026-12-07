@@ -1,12 +1,13 @@
 # Notices for the shell in `res/shell`
 
 This directory holds the QML shell of Flake Top Panel: the bar, the left and right
-sidebars, notification popups, on-screen indicators and the session screen.
+sidebars, notification popups, on-screen indicators, the session screen, the
+on-screen keyboard and the region selector.
 Most of it is derived from **illogical-impulse**, the Quickshell configuration
 of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland).
 
 本目录是 Flake Top Panel 的 QML Shell（状态栏、左右侧边栏、通知弹窗、屏幕指示器、会话
-界面），大部分派生自 [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
+界面、屏幕键盘、区域截图），大部分派生自 [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
 的 Quickshell 配置 **illogical-impulse**。下文说明其来源、许可证与改动。
 
 ## Origin
@@ -25,7 +26,8 @@ for Flake Top Panel alone follow the rest of the project (`GPL-3.0-or-later`). T
 shell as a whole is distributed under GPL version 3.
 
 Only the parts needed by the bar, both sidebars, notification popups, the
-on-screen display and the session screen were taken. Directory mapping:
+on-screen display, the session screen, the on-screen keyboard and the region
+selector were taken. Directory mapping:
 
 | Upstream (`ii/`) | Here (`res/shell/`) |
 |---|---|
@@ -63,6 +65,13 @@ modified. Files were modified in **December 2026** by CharOfString <root@charofs
   paths renamed, scripts and assets the port does not use removed.
 - Removed reload topbar & Hyprland button from quick settings.
 - Adapted the gamma control to FLakeWM
+- On-screen keyboard: types through the runtime's `VirtualKeyboard`
+  (zwp_virtual_keyboard_v1) instead of ydotool; `services/Ydotool.qml`
+  became `flake/services/Osk.qml`.
+- Region selector: the screen is frozen and cropped by the runtime's
+  `ScreenCapture` (wlr-screencopy) instead of grim; trimmed to rectangle
+  screenshots copied to the clipboard (window and content regions, circle
+  selection, search, OCR, annotation and recording left out).
 
 Files added by Flake Top Panel: `shell.qml`, `runtime/*.qml`,
 `flake/sidebarLeft/aiChat/CodeHighlighter.qml`,
