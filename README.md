@@ -1,5 +1,5 @@
 # Flake Top Panel
-An integrated top bar that brings the look of `Illogical Impulse` while removing dependencies on QuickShell and Hyprland so that you may use it for stacking compositors.
+An integrated top bar that brings the look of `Illogical Impulse` while removing dependencies on QuickShell and Hyprland so that you may use it for stacking FlakeWM compositors.
 
 ## Built With
 * Qt 6.8+
