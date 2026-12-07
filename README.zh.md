@@ -69,7 +69,6 @@ flake-top-panel ipc list            # 列出所有目标与快捷键
 * **Qmsetup**: Stdware Collections.
 * **Syscmdline**: SineStriker.
 * **libdbusmenu-lxqt**: lxqt.
-* **Extra CMake Modules**: KDE.
 * **KDE Frameworks 6**: KDE.
 * **illogical-impulse**（`res/shell` 中的 Shell，GPL-3.0）：end-4 及 dots-hyprland 贡献者。
 * **rounded-polygon-qmljs**（Apache-2.0）：end-4。

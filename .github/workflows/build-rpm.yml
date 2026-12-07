@@ -32,28 +32,29 @@ jobs:
           dnf install -y \
             rpm-build \
             rpmdevtools \
-            cmake \
             gcc-c++ \
             git \
+            pkgconf-pkg-config \
             wayland-devel \
-            wayland-protocols-devel \
-            libxkbcommon-devel \
+            libxcb-devel \
             qt6-qtbase-devel \
-            qt6-qtbase-private-devel \
+            qt6-qtdeclarative-devel \
             qt6-qtwayland-devel \
-            qt6-qttools-devel \
             layer-shell-qt-devel \
             libdbusmenu-lxqt-devel \
             kf6-kservice-devel \
-            extra-cmake-modules \
             pulseaudio-libs-devel \
-            libxcb-devel
+            glib2-devel
 
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
           fetch-depth: 0
+
+      # Bazel is not packaged for Fedora.
+      - name: Install Bazel
+        run: scripts/install_bazelisk.sh
 
       - name: Create source tarball
         run: |

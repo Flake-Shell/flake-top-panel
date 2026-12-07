@@ -7,48 +7,32 @@
 
 ```sh
 sudo pkg install \
-    cmake \
+    bazel \
     pkgconf \
     wayland \
-    wayland-protocols \
-    libxkbcommon \
     qt6-base \
+    qt6-declarative \
     qt6-wayland \
-    qt6-tools \
-    kf6-extra-cmake-modules \
     kf6-kservice \
     layer-shell-qt6 \
-    libdbusmenu-lxqt
+    libdbusmenu-lxqt \
+    pulseaudio \
+    glib \
+    libxcb
 ```
 
-```sh
-sudo pkg install libxcb
-```
-
-### (If use system lib)
+### Build
 ```sh
 git clone <repo-url>
 cd flake-top-panel
-
-mkdir build && cd build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-cmake --build . -- -j$(sysctl -n hw.ncpu)
+bazel build --config=release //:install
 ```
 
-### (If use vendored)
-```sh
-chmod a+x ./scripts/configure_ecm.sh
-./scripts/configure_ecm.sh
-```
-
-```sh
-mkdir build && cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DUSE_VENDORED_LIBS=ON ..
-cmake --build . -- -j$(sysctl -n hw.ncpu)
-```
+Add `--//:vendored_dbusmenu` and/or `--//:vendored_layershellqt` to link the
+vendored libraries instead of the system ones.
 
 ### Install
 
 ```sh
-sudo cmake --install .
+sudo bazel-bin/install --prefix=/usr/local
 ```

@@ -1,0 +1,12 @@
+package(default_visibility = ["//visibility:public"])
+
+# The compiler's predefined macros, so that moc evaluates #if like the
+# compiler does (what CMake's AUTOMOC calls moc_predefs.h).
+genrule(
+    name = "moc_predefs",
+    outs = ["moc_predefs.h"],
+    cmd = "$(CC) -std=c++17 -x c++ -dM -E - </dev/null >$@",
+    toolchains = ["@rules_cc//cc:current_cc_toolchain"],
+)
+
+exports_files(["install.sh"])

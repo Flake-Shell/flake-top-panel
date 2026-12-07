@@ -42,6 +42,11 @@ jobs:
         with:
           submodules: recursive
 
+      # Arch packages Bazel for x86_64 only (makedepends_x86_64).
+      - name: Install Bazel (aarch64 only)
+        if: matrix.arch == 'aarch64'
+        run: scripts/install_bazelisk.sh
+
       # arch/PKGBUILD builds directly from this checkout (no remote source).
       - name: Build package with makepkg
         run: |

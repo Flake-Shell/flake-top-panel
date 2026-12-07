@@ -15,24 +15,23 @@ Provides:       husky-panel = %{version}-%{release}
 
 Source0:        %{app_name}-%{app_version}.tar.gz
 
-BuildRequires:  cmake >= 3.16
+# Bazel builds without -g, so there is nothing for a debuginfo package.
+%global debug_package %{nil}
+
+# Built with Bazel, which Fedora does not package: put bazel (or Bazelisk,
+# see scripts/install_bazelisk.sh) on PATH first.
 BuildRequires:  gcc-c++
-BuildRequires:  pkgconfig(wayland-client)
-BuildRequires:  pkgconfig(wayland-protocols)
-BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconf-pkg-config
+BuildRequires:  wayland-devel
+BuildRequires:  libxcb-devel
 BuildRequires:  qt6-qtbase-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
-BuildRequires:  qt6-qttools-devel
 BuildRequires:  layer-shell-qt-devel
 BuildRequires:  libdbusmenu-lxqt-devel
 BuildRequires:  kf6-kservice-devel
-BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(gio-2.0)
-
-# Optional: enables XCB/X11 session support
-# BuildRequires:  libxcb-devel
 
 Requires:       qt6-qtbase
 Requires:       qt6-qtdeclarative
@@ -64,11 +63,10 @@ timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 %autosetup -n %{app_name}-%{app_version}
 
 %build
-%cmake -DCMAKE_BUILD_TYPE=Release -DINSTALL_KWIN_PLUGIN=ON
-%cmake_build
+bazel build --config=release //:install
 
 %install
-%cmake_install
+bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildroot}
 
 %files
 %license COPYING NOTICE.md res/shell/licenses/MIT-fuzzysort.txt res/shell/licenses/Apache-2.0.txt

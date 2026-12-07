@@ -1,0 +1,11 @@
+# Vendored Bazel modules, used through local_path_override in MODULE.bazel.
+lib/3rdparty/abseil-cpp
+lib/3rdparty/gtest
+
+# Build and packaging output.
+build
+ci_build
+arch/src
+arch/pkg
+debian/flake-top-panel
+debian/.debhelper

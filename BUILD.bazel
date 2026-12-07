@@ -1,0 +1,150 @@
+# flake-top-panel
+#
+#   bazel build --config=release //:flake-top-panel   # the panel
+#   bazel run //:flake-top-panel                      # run it from the tree
+#   bazel test //...                                  # the tests
+#   bazel run --config=release //:install -- --prefix=/usr --destdir=DIR
+#
+# Qt 6 (>= 6.8) and KF6 come from the system, see bazel/system_libs.bzl.
+
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("//bazel:qt.bzl", "qt_cc_library", "qt_rcc", "qt_wayland_client_protocol")
+
+# ---------- Vendored or system libraries ----------
+
+# --//:vendored_dbusmenu links lib/3rdparty/libdbusmenu statically instead of
+# the system's libdbusmenu-lxqt.
+bool_flag(
+    name = "vendored_dbusmenu",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "use_vendored_dbusmenu",
+    flag_values = {":vendored_dbusmenu": "true"},
+)
+
+# --//:vendored_layershellqt links lib/3rdparty/layer-shell-qt statically
+# instead of the system's LayerShellQt (which must be the Qt 6 build, >= 6).
+bool_flag(
+    name = "vendored_layershellqt",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "use_vendored_layershellqt",
+    flag_values = {":vendored_layershellqt": "true"},
+)
+
+# ---------- The panel ----------
+
+_WLR_FOREIGN_TOPLEVEL = qt_wayland_client_protocol(
+    name = "wlr_foreign_toplevel",
+    build_macro = "QT_BUILD_FLAKE_TOP_PANEL_LIB",
+    protocol = "protocols/wlr-foreign-toplevel-management-unstable-v1.xml",
+)
+
+qt_rcc(
+    name = "resources",
+    srcs = glob([
+        "res/fonts/**",
+        "res/translations/**",
+    ]),
+    qrc = "res/resources.qrc",
+)
+
+qt_cc_library(
+    name = "panel",
+    srcs = glob(
+        ["src/**/*.cc"],
+        exclude = [
+            "src/main.cc",
+            "src/**/*_test.cc",
+        ],
+    ) + _WLR_FOREIGN_TOPLEVEL.srcs,
+    hdrs = glob(["src/**/*.h"]) + _WLR_FOREIGN_TOPLEVEL.hdrs,
+    moc_hdrs = glob(["src/**/*.h"]),
+    deps = [
+        "@abseil-cpp//absl/container:flat_hash_map",
+        "@abseil-cpp//absl/log",
+        "@abseil-cpp//absl/log:check",
+        "@abseil-cpp//absl/log:globals",
+        "@abseil-cpp//absl/log:initialize",
+        "@abseil-cpp//absl/strings",
+        "@abseil-cpp//absl/strings:str_format",
+        "@material_color_utilities",
+        "@system_libs//:gio",
+        "@system_libs//:kf6_service",
+        "@system_libs//:libpulse",
+        "@system_libs//:qt_core",
+        "@system_libs//:qt_dbus",
+        "@system_libs//:qt_gui",
+        "@system_libs//:qt_qml",
+        "@system_libs//:qt_quick",
+        "@system_libs//:qt_quick_controls2",
+        "@system_libs//:qt_wayland_client",
+        "@system_libs//:qt_widgets",
+        "@system_libs//:wayland_client",
+        "@system_libs//:xcb",
+    ] + select({
+        ":use_vendored_dbusmenu": ["@libdbusmenu//:dbusmenu"],
+        "//conditions:default": ["@system_libs//:dbusmenu_lxqt"],
+    }) + select({
+        ":use_vendored_layershellqt": ["@layer_shell_qt"],
+        "//conditions:default": ["@system_libs//:layer_shell_qt"],
+    }),
+)
+
+# The shell the panel runs: QML, scripts and assets. Installed to
+# <prefix>/share/flake-top-panel/shell; `bazel run` finds it in the runfiles.
+filegroup(
+    name = "shell",
+    srcs = glob(["res/shell/**"]),
+)
+
+cc_binary(
+    name = "flake-top-panel",
+    srcs = ["src/main.cc"],
+    data = [":shell"],
+    deps = [
+        ":panel",
+        ":resources",
+    ],
+)
+
+cc_test(
+    name = "color_palette_wrapper_test",
+    srcs = ["src/utils/color_palette_wrapper/color_palette_wrapper_test.cc"],
+    deps = [
+        ":panel",
+        "@googletest//:gtest_main",
+    ],
+)
+
+# ---------- Installation ----------
+
+# The KWin script that reports the active window under Plasma.
+filegroup(
+    name = "kwin_plugin",
+    srcs = glob([
+        "plugins/kde/app-bridge/metadata.json",
+        "plugins/kde/app-bridge/contents/**",
+    ]),
+)
+
+# Copies the panel, the shell and the KWin script into a prefix:
+#   bazel run --config=release //:install -- [--prefix=/usr/local] [--destdir=DIR] [--no-kwin-plugin]
+# or, to install as root without running Bazel as root:
+#   bazel build --config=release //:install && sudo bazel-bin/install
+sh_binary(
+    name = "install",
+    srcs = ["//bazel:install.sh"],
+    data = [
+        ":flake-top-panel",
+        ":kwin_plugin",
+        ":shell",
+    ],
+)

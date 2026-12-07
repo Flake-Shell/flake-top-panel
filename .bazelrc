@@ -1,0 +1,12 @@
+# The project builds as C++17, like the Qt 6 headers require.
+common --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+
+# Qt is built with protected visibility (reduce-relocations): code that uses it
+# must be -fPIC, or the link fails with "cannot make copy relocation".
+common --force_pic
+
+# Release builds: bazel build --config=release //:flake-top-panel
+common:release --compilation_mode=opt
+
+# Per-user settings (a different PKG_CONFIG_PATH, a disk cache, ...).
+try-import %workspace%/user.bazelrc

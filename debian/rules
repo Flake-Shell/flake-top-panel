@@ -1,11 +1,25 @@
 #!/usr/bin/make -f
+
+# Built with Bazel, of which Debian and Ubuntu ship no recent version: put bazel (or
+# Bazelisk, see scripts/install_bazelisk.sh) on PATH first.
+BAZEL ?= bazel
+
+# Debian ships no libdbusmenu-lxqt development files: link the vendored one
+# statically.
+BAZEL_FLAGS = --config=release --//:vendored_dbusmenu
+
 %:
-	dh $@ --buildsystem=cmake
+	dh $@
 
 override_dh_auto_configure:
-	dh_auto_configure -- \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DINSTALL_KWIN_PLUGIN=ON \
-		-DDEBIAN_PRESET=ON
+
+override_dh_auto_build:
+	$(BAZEL) build $(BAZEL_FLAGS) //:install
 
 override_dh_auto_test:
+
+override_dh_auto_install:
+	$(BAZEL) run $(BAZEL_FLAGS) //:install -- --prefix=/usr --destdir=$(CURDIR)/debian/flake-top-panel
+
+override_dh_auto_clean:
+	rm -f bazel-bin bazel-out bazel-testlogs bazel-flake-top-panel

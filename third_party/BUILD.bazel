@@ -1,0 +1,2 @@
+# BUILD files for the vendored libraries in lib/3rdparty that ship none.
+exports_files(glob(["*.BUILD"]))
