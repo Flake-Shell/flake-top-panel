@@ -1,9 +1,9 @@
 %global app_name    flake-top-panel
-%global app_version 1.0.2
+%global app_version 1.0.3
 
 Name:           %{app_name}
 Version:        %{app_version}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        An integrated top bar that brings the look of Illogical Impulse
 # The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
@@ -76,6 +76,15 @@ bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildro
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
+* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.3-1
+- Removed reload topbar & Hyprland button from quick settings.
+- Adapted Gamma control for FlakeWM.
+- Keep notification images and find app icons by name.
+- Keep the overflow menu open while the pointer is in it.
+- Changed workspace view into a mini dock.
+- Adapted app indicator to flakeWM.
+- Adpted screenshot and on-screen keyboard to FlakeWM.
+
 * Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-4
 - Migrated to Bazel.
 
