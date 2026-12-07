@@ -2,7 +2,7 @@
 
 pkgname=flake-top-panel
 pkgver=1.0.2
-pkgrel=3
+pkgrel=4
 pkgdesc="An integrated top bar that brings the look of Illogical Impulse"
 arch=('x86_64' 'aarch64')
 replaces=('husky-panel')

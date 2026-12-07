@@ -3,7 +3,7 @@
 
 Name:           %{app_name}
 Version:        %{app_version}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        An integrated top bar that brings the look of Illogical Impulse
 # The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
@@ -76,7 +76,10 @@ bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildro
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
-* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-2
+* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-4
+- Migrated to Bazel.
+
+* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-3
 - Fixed the issue of program freezing and waiting for BlueZ on some units without a bluetooth device.
 
 * Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.2-2
