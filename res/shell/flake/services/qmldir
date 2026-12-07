@@ -10,6 +10,7 @@ singleton Brightness 1.0 Brightness.qml
 singleton Cliphist 1.0 Cliphist.qml
 singleton DateTime 1.0 DateTime.qml
 singleton EasyEffects 1.0 EasyEffects.qml
+singleton Emojis 1.0 Emojis.qml
 singleton GlobalFocusGrab 1.0 GlobalFocusGrab.qml
 singleton HyprlandAntiFlashbangShader 1.0 HyprlandAntiFlashbangShader.qml
 singleton HyprlandConfig 1.0 HyprlandConfig.qml
@@ -19,6 +20,7 @@ singleton Hyprsunset 1.0 Hyprsunset.qml
 singleton Idle 1.0 Idle.qml
 singleton KeyringStorage 1.0 KeyringStorage.qml
 singleton LatexRenderer 1.0 LatexRenderer.qml
+singleton LauncherSearch 1.0 LauncherSearch.qml
 singleton MprisController 1.0 MprisController.qml
 singleton Network 1.0 Network.qml
 singleton Notifications 1.0 Notifications.qml

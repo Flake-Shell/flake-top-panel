@@ -1,4 +1,5 @@
 module flake.common.models
 AnimatedTabIndexPair 1.0 AnimatedTabIndexPair.qml
+LauncherSearchResult 1.0 LauncherSearchResult.qml
 NestableObject 1.0 NestableObject.qml
 WorkspaceModel 1.0 WorkspaceModel.qml

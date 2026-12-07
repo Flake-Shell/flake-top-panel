@@ -17,6 +17,8 @@
 
 #include "src/runtime/ipc.h"
 
+#include "src/runtime/global_accel.h"
+
 #include <cstdio>
 
 #include <QCoreApplication>
@@ -185,10 +187,12 @@ void IpcHandler::SetEnabled(bool enabled) {
 
 GlobalShortcut::~GlobalShortcut() {
   IpcServer::Instance()->Unregister(this);
+  if (!key_.isEmpty()) GlobalAccel::Instance()->Unregister(this);
 }
 
 void GlobalShortcut::componentComplete() {
   IpcServer::Instance()->Register(this);
+  if (!key_.isEmpty()) GlobalAccel::Instance()->Register(this);
 }
 
 void GlobalShortcut::SetName(const QString& name) {

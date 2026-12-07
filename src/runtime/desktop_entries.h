@@ -22,11 +22,46 @@
 #include <QStringList>
 
 #include <KService>
+#include <KServiceAction>
 
 #include "src/runtime/models.h"
 
 namespace panel {
 namespace runtime {
+
+/**
+ * @brief One action of a desktop entry ([Desktop Action ...]), such as
+ *        "New Window".
+ */
+class DesktopAction : public QObject {
+  Q_OBJECT
+  Q_PROPERTY(QString id READ Id CONSTANT)
+  Q_PROPERTY(QString name READ Name CONSTANT)
+  Q_PROPERTY(QString icon READ Icon CONSTANT)
+  Q_PROPERTY(QString execString READ ExecString CONSTANT)
+  /** The Exec line split into arguments, field codes removed. */
+  Q_PROPERTY(QStringList command READ Command CONSTANT)
+  Q_PROPERTY(bool runInTerminal READ RunInTerminal CONSTANT)
+
+ public:
+  DesktopAction(const KServiceAction& action, bool terminal,
+    const QString& working_directory, QObject* parent);
+
+  QString Id() const { return action_.name(); }
+  QString Name() const { return action_.text(); }
+  QString Icon() const { return action_.icon(); }
+  QString ExecString() const { return action_.exec(); }
+  QStringList Command() const;
+  bool RunInTerminal() const { return terminal_; }
+
+  Q_INVOKABLE void execute();
+
+ private:
+  KServiceAction action_;
+  bool terminal_;
+  QString working_directory_;
+};
+
 
 /**
  * @brief One application desktop entry.
@@ -44,6 +79,10 @@ class DesktopEntry : public QObject {
   Q_PROPERTY(bool runInTerminal READ RunInTerminal CONSTANT)
   Q_PROPERTY(QStringList keywords READ Keywords CONSTANT)
   Q_PROPERTY(QStringList categories READ Categories CONSTANT)
+  /** The Exec line split into arguments, field codes removed. */
+  Q_PROPERTY(QStringList command READ Command CONSTANT)
+  /** The entry's actions (DesktopAction), hidden ones left out. */
+  Q_PROPERTY(QList<QObject*> actions READ Actions CONSTANT)
 
  public:
   DesktopEntry(const KService::Ptr& service, QObject* parent);
@@ -61,12 +100,15 @@ class DesktopEntry : public QObject {
   bool RunInTerminal() const { return service_->terminal(); }
   QStringList Keywords() const { return service_->keywords(); }
   QStringList Categories() const { return service_->categories(); }
+  QStringList Command() const;
+  QList<QObject*> Actions() const { return actions_; }
 
   Q_INVOKABLE void execute();
 
  private:
   KService::Ptr service_;
   QString id_;
+  QList<QObject*> actions_;
 };
 
 

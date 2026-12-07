@@ -2,12 +2,12 @@
 
 This directory holds the QML shell of Flake Top Panel: the bar, the left and right
 sidebars, notification popups, on-screen indicators, the session screen, the
-on-screen keyboard and the region selector.
+on-screen keyboard, the region selector and the search.
 Most of it is derived from **illogical-impulse**, the Quickshell configuration
 of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland).
 
 本目录是 Flake Top Panel 的 QML Shell（状态栏、左右侧边栏、通知弹窗、屏幕指示器、会话
-界面、屏幕键盘、区域截图），大部分派生自 [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
+界面、屏幕键盘、区域截图、搜索），大部分派生自 [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
 的 Quickshell 配置 **illogical-impulse**。下文说明其来源、许可证与改动。
 
 ## Origin
@@ -26,8 +26,8 @@ for Flake Top Panel alone follow the rest of the project (`GPL-3.0-or-later`). T
 shell as a whole is distributed under GPL version 3.
 
 Only the parts needed by the bar, both sidebars, notification popups, the
-on-screen display, the session screen, the on-screen keyboard and the region
-selector were taken. Directory mapping:
+on-screen display, the session screen, the on-screen keyboard, the region
+selector and the overview's search were taken. Directory mapping:
 
 | Upstream (`ii/`) | Here (`res/shell/`) |
 |---|---|
@@ -36,6 +36,7 @@ selector were taken. Directory mapping:
 | `modules/ii/<module>/…` | `flake/<module>/…` |
 | `services/…` | `flake/services/…` |
 | `scripts/…`, `translations/…`, `defaults/…`, `assets/icons/…` | same paths |
+| `../../hypr/hyprland/scripts/fuzzel-emoji.sh` (its data section) | `assets/emojis.txt` |
 
 ## Modifications (GPL-3.0 §5(a))
 
@@ -81,6 +82,13 @@ modified. Files were modified in **December 2026** by CharOfString <root@charofs
   (`modules/ii/dock/DockAppButton.qml`); `services/TaskbarApps.qml` reads the
   runtime's `TaskManager` (wlr-foreign-toplevel) and the new `bar.apps`
   settings.
+- Search (`flake/overview/`): only the search of the overview; the workspace
+  overview needs Hyprland and was left out, as were the image search button
+  and the wallpaper actions. The `accentcolor`, `dark` and `light` actions set
+  the panel's palette settings and a `scheme` action was added. The emoji list
+  is read from `assets/emojis.txt` instead of the fuzzel script. The
+  `searchToggle` shortcut asks the compositor for a bare Super through
+  KGlobalAccel.
 
 Files added by Flake Top Panel: `shell.qml`, `runtime/*.qml`,
 `flake/sidebarLeft/aiChat/CodeHighlighter.qml`,

@@ -32,27 +32,59 @@ QString StripDesktop(QString id) {
   return id;
 }
 
+// Drops field codes (%f, %U, ...) that only make sense with arguments.
+QStringList SplitExec(QString exec) {
+  exec.remove(QRegularExpression(QStringLiteral("%[fFuUdDnNickvm]")));
+  return QProcess::splitCommand(exec.trimmed());
+}
+
+void Launch(QStringList argv, bool terminal, const QString& directory) {
+  if (argv.isEmpty()) return;
+  if (terminal) {
+    argv.prepend(QStringLiteral("-e"));
+    argv.prepend(qEnvironmentVariable("TERMINAL", QStringLiteral("xterm")));
+  }
+  const QString program = argv.takeFirst();
+  QProcess::startDetached(program, argv, directory);
+}
+
 }  // namespace
+
+
+/* ---------- DesktopAction ---------- */
+
+DesktopAction::DesktopAction(const KServiceAction& action, bool terminal,
+    const QString& working_directory, QObject* parent)
+    : QObject(parent), action_(action), terminal_(terminal),
+      working_directory_(working_directory) {}
+
+QStringList DesktopAction::Command() const {
+  return SplitExec(action_.exec());
+}
+
+void DesktopAction::execute() {
+  Launch(Command(), terminal_, working_directory_);
+}
 
 
 /* ---------- DesktopEntry ---------- */
 
 DesktopEntry::DesktopEntry(const KService::Ptr& service, QObject* parent)
     : QObject(parent), service_(service),
-      id_(StripDesktop(service->storageId())) {}
+      id_(StripDesktop(service->storageId())) {
+  for (const KServiceAction& action : service->actions()) {
+    if (action.noDisplay() || action.isSeparator()) continue;
+    actions_.append(new DesktopAction(action, service->terminal(),
+      service->workingDirectory(), this));
+  }
+}
+
+QStringList DesktopEntry::Command() const {
+  return SplitExec(service_->exec());
+}
 
 void DesktopEntry::execute() {
-  // Drop field codes (%f, %U, ...) that only make sense with arguments.
-  QString exec = service_->exec();
-  exec.remove(QRegularExpression(QStringLiteral("%[fFuUdDnNickvm]")));
-  QStringList argv = QProcess::splitCommand(exec.trimmed());
-  if (argv.isEmpty()) return;
-  if (service_->terminal()) {
-    argv.prepend(QStringLiteral("-e"));
-    argv.prepend(qEnvironmentVariable("TERMINAL", QStringLiteral("xterm")));
-  }
-  const QString program = argv.takeFirst();
-  QProcess::startDetached(program, argv, service_->workingDirectory());
+  Launch(Command(), service_->terminal(), service_->workingDirectory());
 }
 
 

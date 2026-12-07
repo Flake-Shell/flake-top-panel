@@ -100,7 +100,8 @@ class IpcHandler : public QObject, public QQmlParserStatus {
 
 /**
  * @brief A named shortcut triggered through IPC
- *        (@c flake-top-panel @c ipc @c shortcut @c <name>).
+ *        (@c flake-top-panel @c ipc @c shortcut @c <name>) and, when it has
+ *        a @c key, by the compositor through KGlobalAccel.
  */
 class GlobalShortcut : public QObject, public QQmlParserStatus {
   Q_OBJECT
@@ -109,6 +110,12 @@ class GlobalShortcut : public QObject, public QQmlParserStatus {
   Q_PROPERTY(QString description MEMBER description_
     NOTIFY descriptionChanged)
   Q_PROPERTY(QString appid MEMBER appid_ NOTIFY appidChanged)
+  /**
+   * The key to ask the compositor for, such as "Meta+Shift+S" or a bare
+   * "Meta" (Super pressed and released on its own). Read when the shortcut
+   * is created; empty means IPC only.
+   */
+  Q_PROPERTY(QString key MEMBER key_ NOTIFY keyChanged)
 
  public:
   explicit GlobalShortcut(QObject* parent = nullptr) : QObject(parent) {}
@@ -120,8 +127,10 @@ class GlobalShortcut : public QObject, public QQmlParserStatus {
   QString Name() const { return name_; }
   void SetName(const QString& name);
   QString Description() const { return description_; }
+  QString Key() const { return key_; }
 
  signals:
+  void keyChanged();
   void nameChanged();
   void descriptionChanged();
   void appidChanged();
@@ -132,6 +141,7 @@ class GlobalShortcut : public QObject, public QQmlParserStatus {
   QString name_;
   QString description_;
   QString appid_;
+  QString key_;
 };
 
 

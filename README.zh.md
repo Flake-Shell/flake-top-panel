@@ -24,7 +24,7 @@
 * 对于Fedora: **[在基于Fedora上构建](./docs/build_instructions/Fedora.zh.md)**.
 
 ## 如何使用
-本 Shell 包含状态栏、左右两个滑动侧边栏、通知弹窗、屏幕指示器（音量、亮度）、会话界面、屏幕键盘和区域截图。点击状态栏左端打开左侧栏（AI 对话、翻译、动漫图库），点击右端打开右侧栏（快捷开关、滑块、通知、日历、待办、计时器、Wi-Fi/蓝牙/音频对话框）。右键托盘图标即可打开其菜单。
+本 Shell 包含状态栏、左右两个滑动侧边栏、通知弹窗、屏幕指示器（音量、亮度）、会话界面、屏幕键盘、区域截图和搜索启动器。点击状态栏左端打开左侧栏（AI 对话、翻译、动漫图库），点击右端打开右侧栏（快捷开关、滑块、通知、日历、待办、计时器、Wi-Fi/蓝牙/音频对话框）。右键托盘图标即可打开其菜单。
 
 QML 位于 `res/shell`（安装到 `share/flake-top-panel/shell`；可用 `FLAKE_SHELL_DIR` 指定其他位置），运行在项目内置的 `Flake.Runtime` 模块（`src/runtime`）之上，不依赖 Quickshell。设置保存在 `~/.config/flakeshell/config.json`。
 
@@ -35,6 +35,7 @@ flake-top-panel ipc call sidebarLeft toggle
 flake-top-panel ipc call session toggle
 flake-top-panel ipc call osk toggle            # 屏幕键盘
 flake-top-panel ipc call region screenshot     # 拖动截取区域，单击截取整个屏幕
+flake-top-panel ipc call search toggle         # 应用、计算（=）、命令（$）、网页（?）、剪贴板（;）、表情（:）
 flake-top-panel ipc shortcut barToggle
 flake-top-panel ipc list            # 列出所有目标与快捷键
 ```
@@ -49,6 +50,7 @@ flake-top-panel ipc list            # 列出所有目标与快捷键
 | 夜间模式、亮度 | FlakeWM 的 D-Bus（`top.gxde.Wlcom.NightMode`、`top.gxde.Wlcom.Screen`） |
 | 屏幕键盘 | `zwp_virtual_keyboard_v1`，按美式键盘布局 |
 | 区域截图 | wlr-screencopy；复制到剪贴板，设置了 `screenSnip.savePath` 时另存一份 |
+| 按 Super 打开搜索 | KGlobalAccel（`org.kde.kglobalaccel`，FlakeWM 或 KWin）：面板为 `flake-top-panel` 组件的 `searchToggle` 动作申请单独的 Super 键。按键已被占用时请用 IPC 命令；合成器里为该动作设置的按键优先 |
 
 当没有其他通知守护进程时，本 Shell 会接管 `org.freedesktop.Notifications`。
 

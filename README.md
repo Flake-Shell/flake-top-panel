@@ -26,7 +26,7 @@ Please read the build instructions:
 * For Fedora: **[Fedora Build Instructions](./docs/build_instructions/Fedora.en.md)**.
 
 ## Usage
-The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness), a session screen, an on-screen keyboard and a region screenshot tool. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
+The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness), a session screen, an on-screen keyboard, a region screenshot tool and a search launcher. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 
 The QML lives in `res/shell` (installed to `share/flake-top-panel/shell`; set `FLAKE_SHELL_DIR` to use another copy). It runs on the in-tree `Flake.Runtime` module (`src/runtime`), with no Quickshell dependency. Settings are kept in `~/.config/flakeshell/config.json`.
 
@@ -37,6 +37,7 @@ flake-top-panel ipc call sidebarLeft toggle
 flake-top-panel ipc call session toggle
 flake-top-panel ipc call osk toggle            # on-screen keyboard
 flake-top-panel ipc call region screenshot     # drag for a region, click for the screen
+flake-top-panel ipc call search toggle         # apps, math (=), commands ($), web (?), clipboard (;), emoji (:)
 flake-top-panel ipc shortcut barToggle
 flake-top-panel ipc list            # every target and shortcut
 ```
@@ -51,6 +52,7 @@ Workspaces, the active window and night light read Hyprland when it is running. 
 | Night light, brightness | FlakeWM's D-Bus (`top.gxde.Wlcom.NightMode`, `top.gxde.Wlcom.Screen`) |
 | On-screen keyboard | `zwp_virtual_keyboard_v1`, with a US layout |
 | Region screenshot | wlr-screencopy; copied to the clipboard, and saved to `screenSnip.savePath` when set |
+| Super opens the search | KGlobalAccel (`org.kde.kglobalaccel`, FlakeWM or KWin): the panel asks for a bare Super as the `searchToggle` action of its `flake-top-panel` component. If the key is taken, use the IPC command; a key set for the action in the compositor wins |
 
 The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.
 

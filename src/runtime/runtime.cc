@@ -159,6 +159,7 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Uncreatable<ForeignToplevel>(kRuntime, "ForeignToplevel");
   Uncreatable<Toplevel>(kRuntime, "Toplevel");
   Uncreatable<DesktopEntry>(kRuntime, "DesktopEntry");
+  Uncreatable<DesktopAction>(kRuntime, "DesktopAction");
   Uncreatable<AudioNode>(kRuntime, "PwNode");
   Uncreatable<AudioNodeAudio>(kRuntime, "AudioNodeAudio");
   Uncreatable<frontend::TrayIconItem>(kRuntime, "SystemTrayItem");
