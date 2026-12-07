@@ -43,6 +43,11 @@ namespace panel {
 namespace frontend {
 namespace {
 
+// Tray icons are kept at least this large, in pixels, and scaled down to
+// what the bar asks for, so they stay sharp under fractional scaling.
+constexpr int kThemeIconSize = 64;
+constexpr int kMinPixmapSize = 48;
+
 // Chromium and Electron give every app's tray icon the same Id.
 bool IsGenericId(const QString& id) {
   static const QRegularExpression generic(
@@ -248,7 +253,10 @@ void TrayIconItem::UpdateIcon() {
       }
     }
     if (!final_icon.isNull()) {
-      QImage img = final_icon.pixmap(24, 24).toImage()
+      // Large enough for any scale; the image provider scales it down to
+      // the size the bar asks for.
+      QImage img = final_icon.pixmap(QSize(kThemeIconSize, kThemeIconSize),
+                                     1.0).toImage()
                               .convertToFormat(QImage::Format_ARGB32);
       if (is_symbolic) {
         for (int y = 0; y < img.height(); ++y) {
@@ -293,9 +301,14 @@ void TrayIconItem::UpdateIcon() {
   if (arg.currentType() != QDBusArgument::ArrayType) return;
 
   arg.beginArray();
+  // The smallest pixmap of at least kMinPixmapSize, else the largest.
   QImage best_image;
-  int best_diff = 9999;
-  constexpr int kTargetSize = 24;
+  int best_width = 0;
+  auto better = [&best_width](int w) {
+    if (best_width == 0) return true;
+    if (best_width < kMinPixmapSize) return w > best_width;
+    return w >= kMinPixmapSize && w < best_width;
+  };
 
   while (!arg.atEnd()) {
     int w = 0, h = 0;
@@ -309,9 +322,8 @@ void TrayIconItem::UpdateIcon() {
     // Convert ARGB network byte order to host ARGB32.
     // Referenced from LXQt system tray (GPL v2.0+):
     // https://github.com/lxqt/lxqt-panel.git
-    int diff = std::abs(w - kTargetSize);
-    if (diff < best_diff) {
-      best_diff = diff;
+    if (better(w)) {
+      best_width = w;
       QByteArray buf = data;
       uchar* ptr = reinterpret_cast<uchar*>(buf.data());
       for (uchar* end = ptr + buf.size(); ptr < end; ptr += 4) {
@@ -326,9 +338,6 @@ void TrayIconItem::UpdateIcon() {
   arg.endArray();
 
   if (!best_image.isNull()) {
-    if (best_image.width() != kTargetSize || best_image.height() != kTargetSize)
-      best_image = best_image.scaled(kTargetSize, kTargetSize,
-        Qt::KeepAspectRatio, Qt::SmoothTransformation);
     icon_image_ = OverrideDarkIcons(best_image);
     ++icon_revision_;
   emit IconChanged();

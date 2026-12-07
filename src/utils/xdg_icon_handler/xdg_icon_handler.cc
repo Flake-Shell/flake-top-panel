@@ -38,11 +38,13 @@ QPixmap XdgIconHandler::requestPixmap(const QString& id, QSize* size,
     size_read = requested.width();
   }
 
+  // The requested size is already in device pixels: render exactly that,
+  // not scaled again by the application's device pixel ratio.
+  const QPixmap pixmap = icon.pixmap(QSize(size_read, size_read), 1.0);
   if (size != nullptr) {
-    *size = QSize(size_read, size_read);
+    *size = pixmap.size();
   }
-
-  return icon.pixmap(size_read, size_read);
+  return pixmap;
 }
 
 }  // namespace utils
