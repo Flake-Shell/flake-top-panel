@@ -31,14 +31,6 @@ Copyright: koeqaife
            end-4 and the dots-hyprland contributors
 License: GPL-3
 
-Files: res/shell/flake/services/MprisController.qml
-Copyright: outfoxxed
-           end-4 and the dots-hyprland contributors
-           2026 MarcusPy827
-License: GPL-3
-Comment: Partly from https://git.outfoxxed.me/outfoxxed/nixnew, which has no
- license; dots-hyprland states that its author is fine with redistribution.
-
 Files: res/shell/flake/common/functions/fuzzysort.js
 Copyright: 2018 Stephen Kamenar
 License: Expat

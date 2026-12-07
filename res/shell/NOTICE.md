@@ -52,6 +52,9 @@ modified. Files were modified in **December 2026** by MarcusPy827 for HuskyPanel
   calls skipped when Hyprland is not running.
 - Fixes: special-workspace fallback, the notification monitor option name,
   an undefined workspace padding, `FileView` signal usage.
+- `flake/services/MprisController.qml` rewritten: upstream based it on
+  outfoxxed's nixnew, which has no license; only upstream's duplicate-player
+  filter was kept.
 - Configuration moved to `~/.config/flakeshell`, keyring entry and runtime
   paths renamed, scripts and assets the port does not use removed.
 
@@ -66,7 +69,6 @@ this notice and `licenses/`.
 | [caelestia-dots/shell](https://github.com/caelestia-dots/shell) (via upstream) | `flake/common/Icons.qml`, `flake/services/Network.qml`, `flake/services/Brightness.qml` (parts) | caelestia-dots contributors | GPL-3.0 |
 | [koeqaife/hyprland-material-you](https://github.com/koeqaife/hyprland-material-you) (via upstream) | `flake/common/functions/levendist.js` | koeqaife | GPL-3.0 |
 | [fuzzysort](https://github.com/farzher/fuzzysort) (via upstream) | `flake/common/functions/fuzzysort.js` (unmodified) | © 2018 Stephen Kamenar | MIT, see [`licenses/MIT-fuzzysort.txt`](licenses/MIT-fuzzysort.txt) |
-| [nixnew](https://git.outfoxxed.me/outfoxxed/nixnew) (via upstream) | `flake/services/MprisController.qml` (parts) | outfoxxed | No license; upstream states the author is fine with redistribution |
 | [rounded-polygon-qmljs](https://github.com/end-4/rounded-polygon-qmljs) @ `e31ec4cb` | `flake/common/widgets/shapes/` (unmodified; `qmldir` added, examples omitted) | end-4; port of [rounded-polygon-ts](https://github.com/Knugel/rounded-polygon-ts) (Knugel, Apache-2.0), itself a port of AndroidX graphics-shapes (The Android Open Source Project, Apache-2.0) | Apache-2.0, see [`flake/common/widgets/shapes/LICENSE`](flake/common/widgets/shapes/LICENSE) |
 
 Apache-2.0 and MIT code may be distributed as part of a GPL-3.0 work.
