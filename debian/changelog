@@ -1,3 +1,7 @@
+flake-top-panel (1.0.2-3) stable; urgency=high
+  * Fixed the issue of program freezing and waiting for BlueZ on some units without a bluetooth device.
+ -- CharOfString <root@charofstring.cc>  Mon, 07 Dec 2026 02:46:42 -0600
+
 flake-top-panel (1.0.2-2) stable; urgency=high
   * Fixed Ubuntu 26.04 LTS build.
  -- CharOfString <root@charofstring.cc>  Mon, 07 Dec 2026 01:16:55 -0600
