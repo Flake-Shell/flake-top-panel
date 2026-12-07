@@ -56,7 +56,7 @@ class MaterialScheme : public QObject {
    *        monochrome, neutral, rainbow.
    */
   Q_INVOKABLE void generate(const QColor& seed = QColor(),
-    const QString& mode = QStringLiteral("auto"),
+    const QString& mode = QStringLiteral("dark"),
     const QString& type = QStringLiteral("tonalspot"));
 
  signals:
@@ -67,7 +67,7 @@ class MaterialScheme : public QObject {
   bool dark_ = true;
   QColor seed_;
   QColor requested_seed_;
-  QString mode_ = QStringLiteral("auto");
+  QString mode_ = QStringLiteral("dark");
   QString type_ = QStringLiteral("tonalspot");
 };
 

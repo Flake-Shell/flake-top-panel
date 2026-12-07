@@ -201,8 +201,13 @@ class PanelAnchors : public QObject {
 class ShellWindow : public QQuickWindow, public QQmlParserStatus {
   Q_OBJECT
   Q_INTERFACES(QQmlParserStatus)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
   Q_PROPERTY(bool visible READ WantVisible WRITE SetWantVisible
     NOTIFY visibleChanged OVERRIDE)
+#else
+  Q_PROPERTY(bool visible READ WantVisible WRITE SetWantVisible
+    NOTIFY visibleChanged)
+#endif
   Q_PROPERTY(qreal implicitWidth READ ImplicitWidth WRITE SetImplicitWidth
     NOTIFY implicitWidthChanged)
   Q_PROPERTY(qreal implicitHeight READ ImplicitHeight WRITE SetImplicitHeight

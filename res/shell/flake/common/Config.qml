@@ -114,6 +114,7 @@ Singleton {
             property JsonObject appearance: JsonObject {
                 property bool extraBackgroundTint: true
                 property int fakeScreenRounding: 2 // 0: None | 1: Always | 2: When not fullscreen
+                property string rounding: "medium" // Corner rounding: small, medium (default), large (as upstream)
                 property JsonObject fonts: JsonObject {
                     property string main: "Google Sans Flex"
                     property string numbers: "Google Sans Flex"
@@ -143,7 +144,7 @@ Singleton {
                 property JsonObject palette: JsonObject {
                     property string type: "auto" // Allowed: auto, scheme-content, scheme-expressive, scheme-fidelity, scheme-fruit-salad, scheme-monochrome, scheme-neutral, scheme-rainbow, scheme-tonal-spot
                     property string accentColor: ""
-                    property string mode: "auto" // Allowed: auto (follow the system), dark, light
+                    property string mode: "dark" // Allowed: dark (default), light, auto (follow the system)
                 }
             }
 
