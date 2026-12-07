@@ -4,7 +4,8 @@
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
 // HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
-// middle group shows the AppIndicator instead of the workspaces.
+// middle group shows the AppIndicator instead of the workspaces; the middle
+// section moves left when the right side would not fit, on whole device pixels.
 // See NOTICE.md in the shell directory.
 
 import flake.bar.weather
@@ -112,7 +113,16 @@ Item { // Bar content region
         anchors {
             top: parent.top
             bottom: parent.bottom
-            horizontalCenter: parent.horizontalCenter
+        }
+        // Centered, unless the right side would not fit: then moved left so
+        // that the tray and indicators do not spill over it. On whole device
+        // pixels, so the layered widgets inside stay sharp.
+        x: {
+            const centered = (parent.width - width) / 2;
+            const roomForRight = parent.width - rightSectionRowLayout.implicitWidth - width;
+            const x = Math.max(0, Math.min(centered, roomForRight));
+            const dpr = Screen.devicePixelRatio || 1;
+            return Math.round(x * dpr) / dpr;
         }
         spacing: 4
 

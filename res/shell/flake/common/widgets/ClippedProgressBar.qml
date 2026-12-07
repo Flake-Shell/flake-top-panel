@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; its
+// default size is whole in device pixels.
 // See NOTICE.md in the shell directory.
 
 import flake.common
@@ -19,8 +20,9 @@ import Qt5Compat.GraphicalEffects
 ProgressBar {
     id: root
     property bool vertical: false
-    property real valueBarWidth: 30
-    property real valueBarHeight: 18
+    // Whole device pixels, so the masks below are not resampled.
+    property real valueBarWidth: alignedLength(30)
+    property real valueBarHeight: alignedLength(18)
     property color highlightColor: Appearance?.colors.colOnSecondaryContainer ?? "#685496"
     property color trackColor: ColorUtils.transparentize(highlightColor, 0.5) ?? "#F1D3F9"
     property alias radius: contentItem.radius
@@ -33,6 +35,17 @@ ProgressBar {
             font: root.font
             text: root.text
         }
+    }
+
+    // The smallest whole length from `length` that is also whole in device
+    // pixels (30 becomes 32 at 125%).
+    function alignedLength(length) {
+        const dpr = Screen.devicePixelRatio || 1;
+        for (let n = Math.ceil(length); n < length + 8; n++) {
+            if (Math.abs(n * dpr - Math.round(n * dpr)) < 0.01)
+                return n;
+        }
+        return Math.ceil(length);
     }
 
     text: Math.round(value * 100)

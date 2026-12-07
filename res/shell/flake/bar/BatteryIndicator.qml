@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
+// progress bar is snapped to device pixels.
 // See NOTICE.md in the shell directory.
 
 import flake.common
@@ -26,9 +27,15 @@ MouseArea {
 
     hoverEnabled: !Config.options.bar.tooltips.clickToShow
 
+    PixelSnap {
+        id: snap
+        target: batteryProgress
+    }
+
     ClippedProgressBar {
         id: batteryProgress
         anchors.centerIn: parent
+        transform: snap.translate
         value: percentage
         highlightColor: (isLow && !isCharging) ? Appearance.m3colors.m3error : Appearance.colors.colOnSecondaryContainer
 
