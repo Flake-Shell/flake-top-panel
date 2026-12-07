@@ -201,7 +201,7 @@ class PanelAnchors : public QObject {
 class ShellWindow : public QQuickWindow, public QQmlParserStatus {
   Q_OBJECT
   Q_INTERFACES(QQmlParserStatus)
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)  // moc knows OVERRIDE since 6.11
   Q_PROPERTY(bool visible READ WantVisible WRITE SetWantVisible
     NOTIFY visibleChanged OVERRIDE)
 #else
