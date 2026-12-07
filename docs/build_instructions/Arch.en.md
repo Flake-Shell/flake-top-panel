@@ -17,7 +17,7 @@ chmod a+x ./scripts/configure_ecm.sh
 
 If you see the log output:
 ```bash
-[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/husky-panel/build/ecm-build/" now.
+[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/flake-top-panel/build/ecm-build/" now.
 ```
 
 ... then ECM modules are ready to use for next steps!!
@@ -37,7 +37,7 @@ cd arch
 makepkg -si
 ```
 
-The package will be managed by `pacman`, so it can be removed cleanly with `sudo pacman -R husky-panel`.
+The package will be managed by `pacman`, so it can be removed cleanly with `sudo pacman -R flake-top-panel`.
 
 ## Build & Installation (Skipping Building The `.pkg.tar.zst` Package)
 ### Build the Bar Itself

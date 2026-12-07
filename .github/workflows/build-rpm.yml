@@ -5,10 +5,10 @@
 name: Build RPM
 
 on:
-  # Build only for release tags (every GitHub Release is backed by a tag,
-  # so this covers releases too). Use "Run workflow" for manual builds.
+  # Build for any tag (every GitHub Release is backed by a tag, so this
+  # covers releases too), or by hand with "Run workflow".
   push:
-    tags: ["v*"]
+    tags: ["**"]
   workflow_dispatch:
 
 jobs:
@@ -59,8 +59,8 @@ jobs:
 
       - name: Create source tarball
         run: |
-          APP_NAME="husky-panel"
-          APP_VERSION=$(grep -m1 '^%global app_version' fedora/husky-panel.spec | awk '{print $3}')
+          APP_NAME="flake-top-panel"
+          APP_VERSION=$(grep -m1 '^%global app_version' fedora/flake-top-panel.spec | awk '{print $3}')
           TARBALL_NAME="${APP_NAME}-${APP_VERSION}"
 
           git config --global --add safe.directory "$GITHUB_WORKSPACE"

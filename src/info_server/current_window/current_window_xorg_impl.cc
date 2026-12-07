@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -218,7 +218,7 @@ void CurrentWindowXorgImpl::UpdateActiveWindow() {
     return;
   }
 
-  if (wm_class.contains(QLatin1String("husky-panel"), Qt::CaseInsensitive) ||
+  if (wm_class.contains(QLatin1String("flake-top-panel"), Qt::CaseInsensitive) ||
       wm_class.contains(QLatin1String("HuskyPanel"), Qt::CaseInsensitive)) {
     return;
   }

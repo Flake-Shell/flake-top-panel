@@ -1,12 +1,15 @@
-# Maintainer: MarcusPy827 <https://github.com/MarcusPy827>
+# Maintainer: CharOfString <root@charofstring.cc>
 
-pkgname=husky-panel
+pkgname=flake-top-panel
 pkgver=1.0.1
 pkgrel=1
 pkgdesc="A monolithic bar for Linux desktop"
 arch=('x86_64' 'aarch64')
-url="https://github.com/MarcusPy827/Husky-Panel"
-license=('GPL-3.0-only')
+replaces=('husky-panel')
+conflicts=('husky-panel')
+url="https://github.com/Flake-Shell/flake-top-panel"
+# The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
+license=('GPL-3.0-only' 'Apache-2.0' 'MIT')
 depends=(
     'qt6-base'
     'qt6-wayland'
@@ -16,6 +19,7 @@ depends=(
     'libdbusmenu-lxqt'
     'libpulse'
     'glib2'
+    'qt6-5compat'
 )
 makedepends=(
     'cmake'
@@ -28,6 +32,12 @@ makedepends=(
 )
 optdepends=(
     'libxcb: X11/Xorg session support'
+    'syntax-highlighting: code highlighting in the AI chat sidebar'
+    'networkmanager: Wi-Fi list in the right sidebar (nmcli)'
+    'brightnessctl: brightness slider'
+    'ddcutil: brightness of external monitors'
+    'libnotify: notifications sent by the shell itself (notify-send)'
+    'hyprland: workspaces, active window and night light under Hyprland'
 )
 # Build straight from this repository's source tree (the parent of the
 # directory holding this PKGBUILD) instead of downloading a remote tarball.
@@ -49,4 +59,6 @@ build() {
 package() {
     DESTDIR="$pkgdir" cmake --install build
     install -Dm644 "$(_srcroot)/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+    install -Dm644 "$(_srcroot)/NOTICE.md" "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/shell" "$(_srcroot)"/res/shell/licenses/*
 }

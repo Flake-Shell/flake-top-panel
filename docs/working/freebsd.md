@@ -28,7 +28,7 @@ sudo pkg install libxcb
 ### (If use system lib)
 ```sh
 git clone <repo-url>
-cd husky-panel
+cd flake-top-panel
 
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..

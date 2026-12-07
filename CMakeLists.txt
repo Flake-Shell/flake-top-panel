@@ -127,11 +127,6 @@ set(MATERIAL_DESIGN_DEPS
   src/utils/colors/colors.cc
   src/utils/color_palette_wrapper/color_palette_wrapper.h
   src/utils/color_palette_wrapper/color_palette_wrapper.cc
-  src/theme_loader/theme_conf.h
-  src/theme_loader/theme_loader.h
-  src/theme_loader/theme_loader.cc
-  src/theme_loader/quick_theme_provider.h
-  src/theme_loader/quick_theme_provider.cc
   src/font_loader/font_loader.h
   src/font_loader/font_loader.cc
 )
@@ -148,8 +143,6 @@ set(UTIL_SOURCES
   src/utils/xdg_icon_handler/xdg_icon_handler.cc
   src/utils/user_avatar_handler/user_avatar_handler.h
   src/utils/user_avatar_handler/user_avatar_handler.cc
-  src/utils/layer_shell_helper/layer_shell_helper.h
-  src/utils/layer_shell_helper/layer_shell_helper.cc
   src/utils/layer_shell_helper/xorg_panel_helper.h
   src/utils/layer_shell_helper/xorg_panel_helper.cc
 )
@@ -168,8 +161,6 @@ set(BACKEND_SOURCES
   src/info_server/current_window/current_window_xorg_impl.cc
   src/info_server/current_window/current_window_null_impl.h
   src/info_server/current_window/current_window_null_impl.cc
-  src/info_server/clock/clock.h
-  src/info_server/clock/clock.cc
   src/info_server/battery_info/battery_info.h
   src/info_server/battery_info/battery_info.cc
   src/info_server/wlan_info/wlan_info.h
@@ -194,35 +185,54 @@ set(BACKEND_SOURCES
 )
 
 set(FRONTEND_SOURCES
-  src/components/app_indicator/app_indicator.h
-  src/components/app_indicator/app_indicator.cc
-  src/components/clock_btn/clock_btn.h
-  src/components/clock_btn/clock_btn.cc
-  src/components/app_drawer/app_info_wrapper.h
-  src/components/app_drawer/app_info_wrapper.cc
-  src/components/app_drawer/app_launcher.h
-  src/components/app_drawer/app_launcher.cc
-  src/components/krunner_btn/krunner_btn.h
-  src/components/krunner_btn/krunner_btn.cc
   src/components/battery_indicator/battery_indicator.h
   src/components/battery_indicator/battery_indicator.cc
-  src/components/wlan_indicator/wlan_indicator.h
-  src/components/wlan_indicator/wlan_indicator.cc
   src/components/system_tray/tray_icon_item.h
   src/components/system_tray/tray_icon_item.cc
   src/components/system_tray/system_tray_handler.h
   src/components/system_tray/system_tray_handler.cc
   src/components/system_tray/tray_icon_image_handler.h
   src/components/system_tray/tray_icon_image_handler.cc
-  src/components/calendar/calendar_style.h
-  src/components/calendar/calendar.h
-  src/components/calendar/calendar.cc
   src/components/volume_control/volume_control_handler.h
   src/components/volume_control/volume_control_handler.cc
   src/components/bluetooth/bluetooth_handler.h
   src/components/bluetooth/bluetooth_handler.cc
   src/components/network_control/network_control_handler.h
   src/components/network_control/network_control_handler.cc
+)
+
+# The shell runtime: the QML types the shell in res/shell is written against.
+set(RUNTIME_SOURCES
+  src/runtime/scope.h
+  src/runtime/enums.h
+  src/runtime/shell.h
+  src/runtime/shell.cc
+  src/runtime/process.h
+  src/runtime/process.cc
+  src/runtime/file_view.h
+  src/runtime/file_view.cc
+  src/runtime/panel_window.h
+  src/runtime/panel_window.cc
+  src/runtime/ipc.h
+  src/runtime/ipc.cc
+  src/runtime/models.h
+  src/runtime/models.cc
+  src/runtime/notifications.h
+  src/runtime/notifications.cc
+  src/runtime/mpris.h
+  src/runtime/mpris.cc
+  src/runtime/hyprland.h
+  src/runtime/hyprland.cc
+  src/runtime/desktop_entries.h
+  src/runtime/desktop_entries.cc
+  src/runtime/menu_model.h
+  src/runtime/menu_model.cc
+  src/runtime/audio.h
+  src/runtime/audio.cc
+  src/runtime/material_scheme.h
+  src/runtime/material_scheme.cc
+  src/runtime/runtime.h
+  src/runtime/runtime.cc
 )
 
 set(CONFIG_LOADER_SOURCES
@@ -233,8 +243,6 @@ set(CONFIG_LOADER_SOURCES
 )
 
 set(I18N_SOURCES
-  src/translation_loader/translation_loader.h
-  src/translation_loader/translation_loader.cc
 )
 
 set(COMMON_SOURCES
@@ -244,6 +252,7 @@ set(COMMON_SOURCES
   ${UTIL_SOURCES}
   ${BACKEND_SOURCES}
   ${FRONTEND_SOURCES}
+  ${RUNTIME_SOURCES}
   ${CONFIG_LOADER_SOURCES}
   ${I18N_SOURCES}
 )
@@ -390,10 +399,20 @@ target_link_libraries(HuskyPanel
 )
 
 set_target_properties(HuskyPanel PROPERTIES
-  OUTPUT_NAME husky-panel
+  OUTPUT_NAME flake-top-panel
 )
 
 include(GNUInstallDirs)
+
+# Where the binary looks for the shell's QML when it is not installed.
+target_compile_definitions(HuskyPanel PRIVATE
+  FLAKE_SHELL_SOURCE_DIR="${CMAKE_SOURCE_DIR}/res/shell"
+)
+install(DIRECTORY res/shell/
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/flake-top-panel/shell
+  USE_SOURCE_PERMISSIONS
+)
+
 install(TARGETS 
   HuskyPanel
   BUNDLE DESTINATION .

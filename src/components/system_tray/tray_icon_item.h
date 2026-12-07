@@ -1,6 +1,6 @@
 /*
  * tray_icon_item.h
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -33,6 +33,16 @@ namespace frontend {
 // Lives on the main thread; UpdateIcon/UpdateTooltip/UpdateStatus run there.
 class TrayIconItem : public QObject {
   Q_OBJECT
+  // QML-facing view of the item (mirrors a StatusNotifierItem).
+  Q_PROPERTY(QString id READ GetAppId NOTIFY TooltipChanged)
+  Q_PROPERTY(QString title READ GetTitle NOTIFY TooltipChanged)
+  Q_PROPERTY(QString tooltipTitle READ GetTooltip NOTIFY TooltipChanged)
+  Q_PROPERTY(QString tooltipDescription READ GetTooltipDescription
+    NOTIFY TooltipChanged)
+  Q_PROPERTY(QString status READ GetStatus NOTIFY StatusChanged)
+  Q_PROPERTY(QString icon READ GetIconUrl NOTIFY IconChanged)
+  Q_PROPERTY(bool hasMenu READ HasMenu CONSTANT)
+  Q_PROPERTY(QObject* menu READ GetMenu CONSTANT)
 
  public:
   explicit TrayIconItem(const QString& service, QObject* parent = nullptr);
@@ -49,6 +59,22 @@ class TrayIconItem : public QObject {
   bool IsVisible() const { return status_ != QLatin1String("Passive"); }
   bool NeedsAttention() const {
     return status_ == QLatin1String("NeedsAttention");
+  }
+
+  QString GetTooltipDescription() const { return QString(); }
+  QString GetStatus() const { return status_; }
+  QString GetIconUrl() const;
+  bool HasMenu() const { return menu_importer_ != nullptr; }
+  QObject* GetMenu();
+  // Set by the owning handler so that the icon URL can be built.
+  void SetIconKey(int key) { icon_key_ = key; }
+  void BumpIconRevision() { ++icon_revision_; }
+
+  Q_INVOKABLE void activate() { Activate(0, 0); }
+  Q_INVOKABLE void secondaryActivate() { SecondaryActivate(0, 0); }
+  Q_INVOKABLE void scroll(int delta, bool horizontal = false) {
+    Q_UNUSED(horizontal);
+    Scroll(delta);
   }
 
   void Activate(int x, int y);
@@ -73,6 +99,9 @@ class TrayIconItem : public QObject {
 
   QDBusInterface* dbus_ = nullptr;
   DBusMenuImporter* menu_importer_ = nullptr;
+  QObject* menu_entry_ = nullptr;
+  int icon_key_ = -1;
+  int icon_revision_ = 0;
 
  private slots:
   void UpdateIcon();

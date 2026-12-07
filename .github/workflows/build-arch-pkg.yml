@@ -5,10 +5,10 @@
 name: Build Arch Package
 
 on:
-  # Build only for release tags (every GitHub Release is backed by a tag,
-  # so this covers releases too). Use "Run workflow" for manual builds.
+  # Build for any tag (every GitHub Release is backed by a tag, so this
+  # covers releases too), or by hand with "Run workflow".
   push:
-    tags: ["v*"]
+    tags: ["**"]
   workflow_dispatch:
 
 jobs:
@@ -58,7 +58,7 @@ jobs:
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: husky-panel-arch-pkg-${{ matrix.arch }}
+          name: flake-top-panel-arch-pkg-${{ matrix.arch }}
           path: |
             arch/*.pkg.tar.zst
             arch/*.pkg.tar.xz

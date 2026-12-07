@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -180,6 +180,36 @@ void BluetoothHandler::disconnectDevice(const QString& address) {
  *          command found in the system @c PATH is launched detached.
  * @return void.
  */
+
+QVariantList BluetoothHandler::GetAllDevices() const {
+  return bluetooth_info_->GetAllDevices();
+}
+
+
+bool BluetoothHandler::GetDiscovering() const {
+  return bluetooth_info_->GetDiscovering();
+}
+
+
+void BluetoothHandler::setDiscovering(bool discovering) {
+  bluetooth_info_->SetDiscovering(discovering);
+}
+
+
+void BluetoothHandler::pairDevice(const QString& address) {
+  bluetooth_info_->PairDevice(address);
+}
+
+
+void BluetoothHandler::forgetDevice(const QString& address) {
+  bluetooth_info_->RemoveDevice(address);
+}
+
+
+void BluetoothHandler::setTrusted(const QString& address, bool trusted) {
+  bluetooth_info_->SetTrusted(address, trusted);
+}
+
 
 void BluetoothHandler::openPairingSettings() {
   struct Candidate {

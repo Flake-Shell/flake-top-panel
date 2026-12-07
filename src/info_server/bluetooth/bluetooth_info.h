@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -92,6 +92,28 @@ class BluetoothInfo : public QObject {
   // Initiates an async D-Bus Disconnect() call on a device.
   void DisconnectDevice(const QString& address);
 
+  // Returns every device known to the selected adapter, paired or not.
+  // Each entry has the keys: "address", "name", "path", "icon" (material
+  // icon name), "systemIcon" (BlueZ icon name), "connected", "paired",
+  // "trusted", "state" (see GetDevices()), "batteryAvailable" and
+  // "battery" (0..1).
+  QVariantList GetAllDevices() const;
+
+  // Returns whether the selected adapter is scanning for devices.
+  bool GetDiscovering() const;
+
+  // Starts or stops device discovery on the selected adapter.
+  void SetDiscovering(bool discovering);
+
+  // Pairs with, trusts and then connects to a device.
+  void PairDevice(const QString& address);
+
+  // Removes (forgets) a device from the selected adapter.
+  void RemoveDevice(const QString& address);
+
+  // Marks a device as trusted or untrusted.
+  void SetTrusted(const QString& address, bool trusted);
+
  signals:
   void AdaptersChanged();
   void EnabledChanged();
@@ -106,6 +128,9 @@ class BluetoothInfo : public QObject {
 
   // Rebuilds devices_ for the selected adapter from managed_objects_.
   void RebuildDevices();
+
+  // Returns the D-Bus object path of the device with @p address.
+  QString PathForAddress(const QString& address) const;
 
   // Returns the material icon name for a BlueZ device icon string.
   static QString IconForDevice(const QString& bluez_icon);

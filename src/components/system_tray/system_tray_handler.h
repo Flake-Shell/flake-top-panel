@@ -1,6 +1,6 @@
 /*
  * system_tray_handler.h
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -52,6 +52,8 @@ class SystemTrayHandler : public QAbstractListModel {
     IconKeyRole,
   };
 
+  // Live TrayIconItem objects, in registration order.
+  Q_PROPERTY(QList<QObject*> items READ Items NOTIFY itemsChanged)
   Q_PROPERTY(int hiddenActiveCount READ hiddenActiveCount
     NOTIFY hiddenActiveCountChanged)
   Q_PROPERTY(bool expandIconOnLeft READ expandIconOnLeft
@@ -85,7 +87,10 @@ class SystemTrayHandler : public QAbstractListModel {
   Q_INVOKABLE void setConfigVisible(const QString& service, bool visible);
   Q_INVOKABLE void setExpandIconOnLeft(bool value);
 
+  QList<QObject*> Items() const;
+
 signals:
+  void itemsChanged();
   void hiddenActiveCountChanged();
   void expandIconOnLeftChanged();
 
