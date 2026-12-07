@@ -49,7 +49,14 @@ Recommends: gnome-menus,
  libnotify-bin
 Suggests: qml6-module-org-kde-syntaxhighlighting,
  ddcutil
-Description: A monolithic bar for Linux desktop
- HuskyPanel is a shell for Linux Wayland sessions, built with Qt 6 and QML:
- a Material Design 3 bar with sliding left and right sidebars, notification
- popups, on-screen indicators and a session screen.
+Description: An integrated top bar that brings the look of Illogical Impulse
+ An integrated top bar that brings the look of Illogical Impulse while removing
+ dependencies on QuickShell and Hyprland so that you may use it for stacking
+ compositors.
+ .
+ The shell is a bar with two sliding sidebars, notification popups, on-screen
+ indicators (volume, brightness) and a session screen. Click the left end of
+ the bar for the left sidebar (AI chat, translator, anime boards) and the right
+ end for the right sidebar (quick toggles, sliders, notifications, calendar,
+ to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its
+ menu.

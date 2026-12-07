@@ -1,10 +1,10 @@
 %global app_name    flake-top-panel
-%global app_version 1.0.1
+%global app_version 1.0.2
 
 Name:           %{app_name}
 Version:        %{app_version}
 Release:        1%{?dist}
-Summary:        A monolithic bar for Linux desktop
+Summary:        An integrated top bar that brings the look of Illogical Impulse
 # The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
 URL:            https://github.com/Flake-Shell/flake-top-panel
@@ -50,9 +50,15 @@ Suggests:       kf6-syntax-highlighting
 Suggests:       ddcutil
 
 %description
-HuskyPanel is a shell bar panel for Linux Wayland sessions, built with Qt 6 and
-QWidget to deliver a Material Design 3 styled UI. Currently targeting KDE
-Plasma 6 / KWin.
+An integrated top bar that brings the look of Illogical Impulse while removing
+dependencies on QuickShell and Hyprland so that you may use it for stacking
+compositors.
+
+The shell is a bar with two sliding sidebars, notification popups, on-screen
+indicators (volume, brightness) and a session screen. Click the left end of the
+bar for the left sidebar (AI chat, translator, anime boards) and the right end
+for the right sidebar (quick toggles, sliders, notifications, calendar, to-do,
+timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 
 %prep
 %autosetup -n %{app_name}-%{app_version}
