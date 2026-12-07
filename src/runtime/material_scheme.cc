@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include <QEvent>
 #include <QGuiApplication>
 #include <QStyleHints>
 
@@ -31,8 +32,15 @@ namespace {
 
 using Scheme = material_color_utilities::DynamicScheme;
 
+QString TypeKey(QString type) {
+  type = type.trimmed().toLower();
+  if (type.startsWith(QLatin1String("scheme-"))) type.remove(0, 7);
+  return type.remove('_').remove('-');
+}
+
 utils::ColorSchemeType ParseType(const QString& type) {
-  const QString t = type.toLower().remove('_').remove('-');
+  const QString t = TypeKey(type);
+  if (t == QLatin1String("content")) return utils::ColorSchemeType::kContent;
   if (t == QLatin1String("vibrant")) return utils::ColorSchemeType::kVibrant;
   if (t == QLatin1String("expressive")) {
     return utils::ColorSchemeType::kExpressive;
@@ -59,7 +67,44 @@ QColor ToColor(material_color_utilities::Argb argb) {
 MaterialScheme::MaterialScheme(QObject* parent) : QObject(parent) {
   connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
     this, [this]() { generate(requested_seed_, mode_, type_); });
+  qApp->installEventFilter(this);
   generate();
+}
+
+
+bool MaterialScheme::eventFilter(QObject* watched, QEvent* event) {
+  if (watched == qApp && event->type() == QEvent::ApplicationPaletteChange &&
+      !requested_seed_.isValid() &&
+      utils::ColorPaletteWrapper::GetSystemHighlightColor() != seed_) {
+    generate(requested_seed_, mode_, type_);
+  }
+  return QObject::eventFilter(watched, event);
+}
+
+
+QStringList MaterialScheme::SchemeTypes() {
+  return {
+    QStringLiteral("tonal-spot"), QStringLiteral("content"),
+    QStringLiteral("vibrant"), QStringLiteral("expressive"),
+    QStringLiteral("fidelity"), QStringLiteral("fruit-salad"),
+    QStringLiteral("monochrome"), QStringLiteral("neutral"),
+    QStringLiteral("rainbow"),
+  };
+}
+
+
+QString MaterialScheme::CanonicalSchemeType(const QString& type) {
+  const QString key = TypeKey(type);
+  for (const QString& name : SchemeTypes()) {
+    if (TypeKey(name) == key) return name;
+  }
+  return QString();
+}
+
+
+QString MaterialScheme::SchemeType() const {
+  const QString type = CanonicalSchemeType(type_);
+  return type.isEmpty() ? QStringLiteral("tonal-spot") : type;
 }
 
 bool MaterialScheme::SystemDark() const {

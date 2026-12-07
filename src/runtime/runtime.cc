@@ -53,6 +53,7 @@
 #include "src/runtime/screen_capture.h"
 #include "src/runtime/shell.h"
 #include "src/runtime/task_manager.h"
+#include "src/runtime/theme_service.h"
 #include "src/runtime/virtual_keyboard.h"
 #include "src/runtime/workspace_manager.h"
 #include "src/utils/user_avatar_handler/user_avatar_handler.h"
@@ -171,7 +172,10 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Instance(kRuntime, "Hyprland", new Hyprland(owner));
   Instance(kRuntime, "ToplevelManager", new ToplevelManager(owner));
   Instance(kRuntime, "DesktopEntries", new DesktopEntries(owner));
-  Instance(kRuntime, "MaterialScheme", new MaterialScheme(owner));
+  auto* material_scheme = new MaterialScheme(owner);
+  Instance(kRuntime, "MaterialScheme", material_scheme);
+  Instance(kRuntime, "ThemeService",
+    new ThemeService(material_scheme, owner));
   Instance(kRuntime, "FlakeWm", new FlakeWm(owner));
   Instance(kRuntime, "VirtualKeyboard", new VirtualKeyboard(owner));
   Instance(kRuntime, "WorkspaceManager", new WorkspaceManager(owner));

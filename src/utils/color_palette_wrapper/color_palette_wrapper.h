@@ -29,6 +29,7 @@ namespace panel {
 namespace utils {
 
 enum class ColorSchemeType {
+  kContent,
   kExpressive,
   kFidelity,
   kFruitSalad,

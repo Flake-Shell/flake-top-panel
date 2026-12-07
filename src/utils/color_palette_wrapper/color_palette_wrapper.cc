@@ -28,6 +28,7 @@
 #include "src/utils/color_palette_wrapper/color_palette_wrapper.h"
 
 #include "lib/3rdparty/material-color-utilities/cpp/dynamiccolor/dynamic_scheme.h"
+#include "lib/3rdparty/material-color-utilities/cpp/scheme/scheme_content.h"
 #include "lib/3rdparty/material-color-utilities/cpp/scheme/scheme_expressive.h"
 #include "lib/3rdparty/material-color-utilities/cpp/scheme/scheme_fidelity.h"
 #include "lib/3rdparty/material-color-utilities/cpp/scheme/scheme_fruit_salad.h"
@@ -138,6 +139,10 @@ std::unique_ptr<material_color_utilities::DynamicScheme>
   material_color_utilities::Hct hct(argb);
 
   switch (type) {
+    case ColorSchemeType::kContent: {
+      return std::make_unique<material_color_utilities::SchemeContent>(
+        hct, is_dark, contrast_level);
+    }
     case ColorSchemeType::kExpressive: {
       return std::make_unique<material_color_utilities::SchemeExpressive>(
         hct, is_dark, contrast_level);
@@ -182,6 +187,9 @@ std::unique_ptr<material_color_utilities::DynamicScheme>
 
 QString ColorPaletteWrapper::GetTypeName(ColorSchemeType type) {
   switch (type) {
+    case ColorSchemeType::kContent: {
+      return "ColorSchemeType::kContent";
+    }
     case ColorSchemeType::kExpressive: {
       return "ColorSchemeType::kExpressive";
     }

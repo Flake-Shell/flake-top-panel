@@ -128,4 +128,9 @@
 #define DBUS_FLAKEWM_OUTPUT_PATH "/com/kylin/Wlcom/Output"
 #define DBUS_FLAKEWM_OUTPUT_INTERFACE "com.kylin.Wlcom.Output"
 
+// Flake Top Panel's own interfaces.
+#define DBUS_PANEL_SERVICE "cc.charofstring.FlakeTopPanel"
+#define DBUS_PANEL_THEME_PATH "/cc/charofstring/FlakeTopPanel/Theme"
+#define DBUS_PANEL_THEME_INTERFACE "cc.charofstring.FlakeTopPanel.Theme"
+
 #endif  // SRC_UTILS_DBUS_DEF_H_

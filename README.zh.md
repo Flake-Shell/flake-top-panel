@@ -50,6 +50,9 @@ flake-top-panel ipc list            # 列出所有目标与快捷键
 
 当没有其他通知守护进程时，本 Shell 会接管 `org.freedesktop.Notifications`。
 
+### D-Bus颜色控制
+对于D-Bus控制，请参阅[D-Bus.zh.md](./docs/dbus/D-Bus.zh.md).
+
 ## 里程碑
 - [ ] 控制中心
 

@@ -52,7 +52,8 @@ Workspaces, the active window and night light read Hyprland when it is running. 
 
 The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+### Colors over D-Bus
+For D-Bus reference, please refer to [D-Bus.md](./docs/dbus/D-Bus.md).
 
 ## Roadmap
 - [ ] Settings center.

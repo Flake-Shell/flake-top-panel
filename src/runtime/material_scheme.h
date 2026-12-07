@@ -20,6 +20,8 @@
 
 #include <QColor>
 #include <QObject>
+#include <QString>
+#include <QStringList>
 #include <QVariantMap>
 
 namespace panel {
@@ -47,13 +49,28 @@ class MaterialScheme : public QObject {
   bool Darkmode() const { return dark_; }
   QColor Seed() const { return seed_; }
   bool SystemDark() const;
+  /** The seed asked for; invalid when following the system highlight. */
+  QColor RequestedSeed() const { return requested_seed_; }
+  /** "dark", "light" or "auto", as asked for. */
+  QString Mode() const { return mode_; }
+  /** The scheme type in use, as one of SchemeTypes(). */
+  QString SchemeType() const;
+
+  /**
+   * The scheme types generate() takes, in their canonical spelling:
+   * tonal-spot, content, vibrant, expressive, fidelity, fruit-salad,
+   * monochrome, neutral, rainbow. Case, '-' and '_' do not matter, a
+   * "scheme-" prefix is ignored, and anything else means tonal-spot.
+   */
+  static QStringList SchemeTypes();
+  /** @p type in its canonical spelling, or an empty string if unknown. */
+  static QString CanonicalSchemeType(const QString& type);
 
   /**
    * @brief Regenerates the scheme.
    * @param seed Seed color; invalid means the system highlight color.
    * @param mode "dark", "light" or "auto" (follow the system).
-   * @param type One of tonalspot, vibrant, expressive, fidelity, fruitsalad,
-   *        monochrome, neutral, rainbow.
+   * @param type One of SchemeTypes().
    */
   Q_INVOKABLE void generate(const QColor& seed = QColor(),
     const QString& mode = QStringLiteral("dark"),
@@ -61,6 +78,9 @@ class MaterialScheme : public QObject {
 
  signals:
   void changed();
+
+ protected:
+  bool eventFilter(QObject* watched, QEvent* event) override;
 
  private:
   QVariantMap colors_;
