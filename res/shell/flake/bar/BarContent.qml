@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
+// middle group shows the AppIndicator instead of the workspaces.
 // See NOTICE.md in the shell directory.
 
 import flake.bar.weather
@@ -138,22 +139,10 @@ Item { // Bar content region
         BarGroup {
             id: middleCenterGroup
             anchors.verticalCenter: parent.verticalCenter
-            padding: workspacesWidget.widgetPadding ?? 5
+            padding: 5
 
-            Workspaces {
-                id: workspacesWidget
+            AppIndicator {
                 Layout.fillHeight: true
-                MouseArea {
-                    // Right-click to toggle overview
-                    anchors.fill: parent
-                    acceptedButtons: Qt.RightButton
-
-                    onPressed: event => {
-                        if (event.button === Qt.RightButton) {
-                            GlobalStates.overviewOpen = !GlobalStates.overviewOpen;
-                        }
-                    }
-                }
             }
         }
 

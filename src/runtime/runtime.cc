@@ -52,6 +52,7 @@
 #include "src/runtime/scope.h"
 #include "src/runtime/screen_capture.h"
 #include "src/runtime/shell.h"
+#include "src/runtime/task_manager.h"
 #include "src/runtime/virtual_keyboard.h"
 #include "src/runtime/workspace_manager.h"
 #include "src/utils/user_avatar_handler/user_avatar_handler.h"
@@ -154,6 +155,7 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Uncreatable<MprisLoopState>(kRuntime, "MprisLoopState");
   Uncreatable<HyprlandMonitor>(kRuntime, "HyprlandMonitor");
   Uncreatable<HyprlandWorkspace>(kRuntime, "HyprlandWorkspace");
+  Uncreatable<ForeignToplevel>(kRuntime, "ForeignToplevel");
   Uncreatable<Toplevel>(kRuntime, "Toplevel");
   Uncreatable<DesktopEntry>(kRuntime, "DesktopEntry");
   Uncreatable<AudioNode>(kRuntime, "PwNode");
@@ -173,6 +175,7 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Instance(kRuntime, "FlakeWm", new FlakeWm(owner));
   Instance(kRuntime, "VirtualKeyboard", new VirtualKeyboard(owner));
   Instance(kRuntime, "WorkspaceManager", new WorkspaceManager(owner));
+  Instance(kRuntime, "TaskManager", new TaskManager(owner));
   Instance(kRuntime, "ScreenCapture", new ScreenCapture(owner));
 
   RegisterQmlShims(shell_root);

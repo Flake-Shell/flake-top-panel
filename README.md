@@ -45,6 +45,7 @@ Workspaces, the active window and night light read Hyprland when it is running. 
 | --- | --- |
 | Active window (left of the bar) | wlr-foreign-toplevel: the app id over the app's name from its `.desktop` file, not the window title; the GXDE desktop counts as no window |
 | Workspace number | ext-workspace (`ext_workspace_manager_v1`) |
+| App indicator (middle of the bar) | wlr-foreign-toplevel, on Hyprland too; pin apps with right-click or `bar.apps.pinnedApps` |
 | Night light, brightness | FlakeWM's D-Bus (`top.gxde.Wlcom.NightMode`, `top.gxde.Wlcom.Screen`) |
 | On-screen keyboard | `zwp_virtual_keyboard_v1`, with a US layout |
 | Region screenshot | wlr-screencopy; copied to the clipboard, and saved to `screenSnip.savePath` when set |

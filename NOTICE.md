@@ -75,6 +75,12 @@ modified. Files were modified in **December 2026** by CharOfString <root@charofs
 - Active window: outside Hyprland the window comes from wlr-foreign-toplevel
   and the workspace number from the runtime's `WorkspaceManager`
   (ext-workspace).
+- App indicator: the bar's middle group shows one slot per open or pinned app
+  instead of per workspace. `bar/AppIndicator.qml` is the workspace indicator
+  (`modules/ii/bar/Workspaces.qml`) with the dock's click handling
+  (`modules/ii/dock/DockAppButton.qml`); `services/TaskbarApps.qml` reads the
+  runtime's `TaskManager` (wlr-foreign-toplevel) and the new `bar.apps`
+  settings.
 
 Files added by Flake Top Panel: `shell.qml`, `runtime/*.qml`,
 `flake/sidebarLeft/aiChat/CodeHighlighter.qml`,

@@ -1,5 +1,6 @@
 module flake.bar
 ActiveWindow 1.0 ActiveWindow.qml
+AppIndicator 1.0 AppIndicator.qml
 Bar 1.0 Bar.qml
 BarContent 1.0 BarContent.qml
 BarGroup 1.0 BarGroup.qml

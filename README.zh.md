@@ -43,6 +43,7 @@ flake-top-panel ipc list            # 列出所有目标与快捷键
 | --- | --- |
 | 当前窗口（状态栏左侧） | wlr-foreign-toplevel：上行为 app id，下行为 `.desktop` 文件中的应用名，而非窗口标题；GXDE 桌面视为没有窗口 |
 | 工作区编号 | ext-workspace（`ext_workspace_manager_v1`） |
+| 应用指示器（状态栏中间） | wlr-foreign-toplevel，Hyprland 下同样如此；右键或 `bar.apps.pinnedApps` 固定应用 |
 | 夜间模式、亮度 | FlakeWM 的 D-Bus（`top.gxde.Wlcom.NightMode`、`top.gxde.Wlcom.Screen`） |
 | 屏幕键盘 | `zwp_virtual_keyboard_v1`，按美式键盘布局 |
 | 区域截图 | wlr-screencopy；复制到剪贴板，设置了 `screenSnip.savePath` 时另存一份 |

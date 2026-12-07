@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; adds
+// bar.apps for the AppIndicator.
 // See NOTICE.md in the shell directory.
 
 pragma Singleton
@@ -266,6 +267,12 @@ Singleton {
                     property bool showDarkModeToggle: true
                     property bool showPerformanceProfileToggle: false
                     property bool showScreenRecord: false
+                }
+                property JsonObject apps: JsonObject { // The app indicator
+                    property bool monochromeIcons: true
+                    property int shown: 10 // Apps per page; the page follows the active app
+                    property list<string> pinnedApps: [] // App ids, as wlr-foreign-toplevel reports them
+                    property list<string> ignoredAppRegexes: []
                 }
                 property JsonObject workspaces: JsonObject {
                     property bool monochromeIcons: true
