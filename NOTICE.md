@@ -61,6 +61,7 @@ modified. Files were modified in **December 2026** by CharOfString <root@charofs
   filter was kept.
 - Configuration moved to `~/.config/flakeshell`, keyring entry and runtime
   paths renamed, scripts and assets the port does not use removed.
+- Removed reload topbar & Hyprland button from quick settings.
 
 Files added by Flake Top Panel: `shell.qml`, `runtime/*.qml`,
 `flake/sidebarLeft/aiChat/CodeHighlighter.qml`,

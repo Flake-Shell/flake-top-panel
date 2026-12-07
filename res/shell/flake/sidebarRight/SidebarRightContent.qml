@@ -271,17 +271,6 @@ Item {
             }
             QuickToggleButton {
                 toggled: false
-                buttonIcon: "restart_alt"
-                onClicked: {
-                    Shell.execDetached(["hyprctl", "reload"])
-                    Shell.reload(true);
-                }
-                StyledToolTip {
-                    text: Translation.tr("Reload Hyprland & HuskyPanel")
-                }
-            }
-            QuickToggleButton {
-                toggled: false
                 buttonIcon: "settings"
                 onClicked: {
                     GlobalStates.sidebarRightOpen = false;

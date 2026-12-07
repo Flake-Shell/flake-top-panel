@@ -457,7 +457,6 @@
   "or": "ou",
   "Timeout duration (if not defined by notification) (ms)": "Duração do tempo limite (se não definido pela notificação) (ms)",
   "Low battery": "Bateria fraca",
-  "Reload Hyprland & HuskyPanel": "Recarregar Hyprland & HuskyPanel",
   "Input device": "Dispositivo de entrada",
   "Make sure you have songrec installed": "Certifique-se de ter o songrec instalado",
   "Hover to trigger": "Passar mouse para ativar",

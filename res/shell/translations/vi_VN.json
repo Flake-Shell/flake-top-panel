@@ -167,7 +167,6 @@
   "Automatically suspends the system when battery is low": "Tự động ngủ khi pin thấp",
   "Current API endpoint: %1\nSet it with %2mode PROVIDER": "Endpoint API hiện tại: %1\nĐặt với lệnh %2mode PROVIDER",
   "Services": "Các dịch vụ",
-  "Reload Hyprland & HuskyPanel": "Tải lại Hyprland & HuskyPanel",
   "Automatic suspend": "Tự động ngủ",
   "illogical-impulse Welcome": "illogical-impulse - Xin chào",
   "Interface": "Giao diện",

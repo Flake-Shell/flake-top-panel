@@ -332,7 +332,6 @@
   "Online via %1 | %2's model": "Online via %1 | %2's model",
   "Shell command": "Shell command",
   "Such regions could be images or parts of the screen that have some containment.\nMight not always be accurate.\nThis is done with an image processing algorithm run locally and no AI is used.": "Such regions could be images or parts of the screen that have some containment.\nMight not always be accurate.\nThis is done with an image processing algorithm run locally and no AI is used.",
-  "Reload Hyprland & HuskyPanel": "Reload Hyprland & HuskyPanel",
   "Resources": "Resources",
   "Brightness": "Brightness",
   "Unknown": "Unknown",

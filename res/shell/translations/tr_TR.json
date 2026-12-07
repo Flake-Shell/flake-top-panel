@@ -331,7 +331,6 @@
   "Online via %1 | %2's model": "%1 üzerinden çevrimiçi | %2'nin modeli",
   "Shell command": "Shell komutu",
   "Such regions could be images or parts of the screen that have some containment.\nMight not always be accurate.\nThis is done with an image processing algorithm run locally and no AI is used.": "Bu tür bölgeler görseller veya ekranın içerme özelliği olan bölümleri olabilir.\nHer zaman doğru olmayabilir.\nBu, yerel olarak çalıştırılan bir görüntü işleme algoritmasıyla yapılır ve AI kullanılmaz.",
-  "Reload Hyprland & HuskyPanel": "Hyprland ve HuskyPanel'i Yeniden Yükle",
   "Resources": "Kaynaklar",
   "Brightness": "Parlaklık",
   "Unknown": "Bilinmeyen",
