@@ -45,8 +45,13 @@ jobs:
           path: release
           merge-multiple: true
 
-      - name: List packages
-        run: ls -l release
+      # Debug symbols stay in the build artifacts only.
+      - name: Drop debug symbol packages
+        run: |
+          find release -type f \( -name '*-dbgsym_*' -o -name '*.ddeb' \
+            -o -name '*-debuginfo-*' -o -name '*-debugsource-*' \
+            -o -name '*-debug-*.pkg.tar.*' \) -print -delete
+          ls -l release
 
       # Compares the two highest semver tags through the GitHub API.
       - name: Generate the changelog

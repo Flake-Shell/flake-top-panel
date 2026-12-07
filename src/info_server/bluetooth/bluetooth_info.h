@@ -120,8 +120,12 @@ class BluetoothInfo : public QObject {
   void DevicesChanged();
 
  private:
-  // Fetches all managed BlueZ objects and rebuilds adapters/devices.
+  // Fetches all managed BlueZ objects asynchronously, then calls
+  // ApplyManagedObjects. Never activates BlueZ.
   void RefreshAll();
+
+  // Replaces managed_objects_ and rebuilds adapters/devices.
+  void ApplyManagedObjects(const BlueZObjectMap& objects);
 
   // Rebuilds adapters_ from managed_objects_.
   void RebuildAdapters();
@@ -159,6 +163,9 @@ class BluetoothInfo : public QObject {
   // All objects returned by GetManagedObjects, keyed by object path string.
   // Stored as QMap<QString, BlueZInterfaceMap> for easy lookup by path string.
   QMap<QString, BlueZInterfaceMap> managed_objects_;
+
+  // Incremented by every RefreshAll; only the newest reply is applied.
+  quint64 refresh_generation_ = 0;
 
   QString selected_adapter_path_;
   QVariantList adapters_;
