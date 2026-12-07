@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -100,7 +100,7 @@ class IpcHandler : public QObject, public QQmlParserStatus {
 
 /**
  * @brief A named shortcut triggered through IPC
- *        (@c husky-panel @c ipc @c shortcut @c <name>).
+ *        (@c flake-top-panel @c ipc @c shortcut @c <name>).
  */
 class GlobalShortcut : public QObject, public QQmlParserStatus {
   Q_OBJECT

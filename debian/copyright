@@ -1,21 +1,21 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: HuskyPanel
+Upstream-Name: flake-top-panel
 Source: https://github.com/Flake-Shell/flake-top-panel
 
 Files: *
-Copyright: 2025-2026 MarcusPy827
+Copyright: 2025-2026 CharOfString <root@charofstring.cc>
 License: GPL-3+
 
 Files: res/shell/*
 Copyright: end-4 and the dots-hyprland contributors
-           2026 MarcusPy827
+           2026 CharOfString <root@charofstring.cc>
 License: GPL-3
 Comment: Derived from illogical-impulse, the Quickshell configuration of
  https://github.com/end-4/dots-hyprland (commit cbd6bd02), and modified.
- res/shell/NOTICE.md lists the changes.
+ NOTICE.md lists the changes.
 
 Files: res/shell/runtime/*
-Copyright: 2026 MarcusPy827
+Copyright: 2026 CharOfString <root@charofstring.cc>
 License: GPL-3+
 
 Files: res/shell/flake/common/Icons.qml
@@ -23,7 +23,7 @@ Files: res/shell/flake/common/Icons.qml
        res/shell/flake/services/Brightness.qml
 Copyright: caelestia-dots contributors
            end-4 and the dots-hyprland contributors
-           2026 MarcusPy827
+           2026 CharOfString <root@charofstring.cc>
 License: GPL-3
 
 Files: res/shell/flake/common/functions/levendist.js

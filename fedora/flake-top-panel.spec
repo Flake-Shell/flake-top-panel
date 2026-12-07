@@ -1,13 +1,17 @@
-%global app_name    husky-panel
+%global app_name    flake-top-panel
 %global app_version 1.0.1
 
 Name:           %{app_name}
 Version:        %{app_version}
 Release:        1%{?dist}
 Summary:        A monolithic bar for Linux desktop
-# The shell in res/shell bundles Apache-2.0 and MIT code; see its NOTICE.md.
+# The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
-URL:            https://github.com/MarcusPy827/Husky-Panel
+URL:            https://github.com/Flake-Shell/flake-top-panel
+
+# Renamed from husky-panel.
+Obsoletes:      husky-panel < 1.0.2
+Provides:       husky-panel = %{version}-%{release}
 
 Source0:        %{app_name}-%{app_version}.tar.gz
 
@@ -61,21 +65,21 @@ Plasma 6 / KWin.
 %cmake_install
 
 %files
-%license COPYING res/shell/NOTICE.md res/shell/licenses/MIT-fuzzysort.txt res/shell/licenses/Apache-2.0.txt
+%license COPYING NOTICE.md res/shell/licenses/MIT-fuzzysort.txt res/shell/licenses/Apache-2.0.txt
 %doc README.md CHANGELOG
-%{_bindir}/husky-panel
-%{_datadir}/husky-panel/
+%{_bindir}/flake-top-panel
+%{_datadir}/flake-top-panel/
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
-* Tue Apr 21 2026 MarcusPy827 - 1.0.1-1
+* Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.1-1
 - Fixed the issue that caused crash by module `Chameleon` is NOT found on some GXDE installations.
 - Added *Post Installation Manual for Running Husky Panel on GXDE*
 - Fixed keyboard focus issue on XOrg sessions.
 - Fixed the alignment issue of the day of the week and date on calendar.
 - Fixed the menu height overflow problem.
 
-* Fri Apr 17 2026 MarcusPy827 - 1.0.0-1
+* Fri Apr 17 2026 CharOfString <root@charofstring.cc> - 1.0.0-1
 - Implemented a battery manager
 - Added a "About System" page in the config panel
 - Fixed minor mistake on network manager flyout
@@ -95,11 +99,11 @@ Plasma 6 / KWin.
 - Redo the ripple and clip effects of AppIndicator
 - Added wlroots WM support for AppIndicator
 
-* Wed Apr 1 2026 MarcusPy827 - 0.9.4-1
+* Wed Apr 1 2026 CharOfString <root@charofstring.cc> - 0.9.4-1
 - Re-implemented all elements w/ QML.
 - Made a brand new calendar flyout.
 - Enhanced AppDrawer style.
 - Added tons of animations to the status bar, application drawer, and calendar.
 
-* Tue Mar 10 2026 MarcusPy827 - 0.9.3-1
+* Tue Mar 10 2026 CharOfString <root@charofstring.cc> - 0.9.3-1
 - Initial RPM packaging

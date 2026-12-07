@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -290,7 +290,7 @@ QString NotificationServer::GetServerInformation(QString& vendor,
   vendor = QStringLiteral("FlakeShell");
   version = QStringLiteral("1.0");
   spec_version = QStringLiteral("1.2");
-  return QStringLiteral("husky-panel");
+  return QStringLiteral("flake-top-panel");
 }
 
 void NotificationServer::OnTrackedChanged(Notification* notif) {

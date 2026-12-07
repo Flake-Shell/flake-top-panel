@@ -58,7 +58,7 @@ jobs:
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: husky-panel-arch-pkg-${{ matrix.arch }}
+          name: flake-top-panel-arch-pkg-${{ matrix.arch }}
           path: |
             arch/*.pkg.tar.zst
             arch/*.pkg.tar.xz

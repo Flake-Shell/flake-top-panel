@@ -24,17 +24,17 @@ chmod a+x ./scripts/configure_ecm.sh
 运行脚本的时候脚本可能会询问一些问题，这些问题如下：
 
 ```bash
-[WARN] The build directory "/XXXXX/husky-panel/build/ecm-build" is NOT found in your system.
+[WARN] The build directory "/XXXXX/flake-top-panel/build/ecm-build" is NOT found in your system.
 Do you want to create it?\n    (y/n) >> 
 ```
 
-> 也有可能询问的目录是`"/XXXXX/husky-panel/build/ecm-install"`，其与`ecm-build`的区别是前者是安装目录，后者是构建目录。
+> 也有可能询问的目录是`"/XXXXX/flake-top-panel/build/ecm-install"`，其与`ecm-build`的区别是前者是安装目录，后者是构建目录。
 
 此问题报告：构建/安装目录不存在，是否创建？
 
-首先，请检查问题打印出来的目录`"/XXXXXX/husky-panel/build/ecm-build"`是否就是`"<项目根目录>/build/ecm-build"`，如果不是则代表您的终端不在项目根目录上，输入`n`并按下回车取消执行脚本。
+首先，请检查问题打印出来的目录`"/XXXXXX/flake-top-panel/build/ecm-build"`是否就是`"<项目根目录>/build/ecm-build"`，如果不是则代表您的终端不在项目根目录上，输入`n`并按下回车取消执行脚本。
 
-> 如果询问的是`"/XXXXX/husky-panel/build/ecm-install"`，那就是确认请检查问题打印出来的目录`"/XXXXXX/husky-panel/build/ecm-install"`是否就是`"<项目根目录>/build/ecm-install"`
+> 如果询问的是`"/XXXXX/flake-top-panel/build/ecm-install"`，那就是确认请检查问题打印出来的目录`"/XXXXXX/flake-top-panel/build/ecm-install"`是否就是`"<项目根目录>/build/ecm-install"`
 
 > 输入`y`或`n`之外的任何内容都会打断脚本。
 
@@ -47,7 +47,7 @@ Do you want to create it?\n    (y/n) >>
 Do you want to clean it?\nI mean... to delete everything in it?\n    (y/n) >> 
 ```
 
-> 也有可能询问的目录是`"/XXXXX/husky-panel/build/ecm-install"`，其与`ecm-build`的区别是前者是安装目录，后者是构建目录。
+> 也有可能询问的目录是`"/XXXXX/flake-top-panel/build/ecm-install"`，其与`ecm-build`的区别是前者是安装目录，后者是构建目录。
 
 此问题报告：构建目录/安装已经存在且不为空，是否清空？
 * 输入`y`，按下回车会清空这个目录下一切内容。
@@ -58,7 +58,7 @@ Do you want to clean it?\nI mean... to delete everything in it?\n    (y/n) >>
 
 如果看到如下输出：
 ``` bash
-[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/husky-panel/build/ecm-build/" now.
+[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/flake-top-panel/build/ecm-build/" now.
 ```
 
 ...则证明您的ECM模块已经构建好了。
@@ -80,16 +80,16 @@ sudo dnf install rpmdevtools rpm-build
 ```bash
 rpmdev-setuptree
 APP_VERSION=1.0.0
-tar czf ~/rpmbuild/SOURCES/husky-panel-${APP_VERSION}.tar.gz \
+tar czf ~/rpmbuild/SOURCES/flake-top-panel-${APP_VERSION}.tar.gz \
     --exclude='.git' \
-    --transform "s,^\./,husky-panel-${APP_VERSION}/," .
-cp fedora/husky-panel.spec ~/rpmbuild/SPECS/
-rpmbuild -ba ~/rpmbuild/SPECS/husky-panel.spec
+    --transform "s,^\./,flake-top-panel-${APP_VERSION}/," .
+cp fedora/flake-top-panel.spec ~/rpmbuild/SPECS/
+rpmbuild -ba ~/rpmbuild/SPECS/flake-top-panel.spec
 ```
 
 安装构建好的软件包：
 ```bash
-sudo dnf install ~/rpmbuild/RPMS/x86_64/husky-panel-*.rpm
+sudo dnf install ~/rpmbuild/RPMS/x86_64/flake-top-panel-*.rpm
 ```
 
 ## 构建与安装（不通过软件包）

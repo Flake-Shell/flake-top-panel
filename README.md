@@ -26,15 +26,15 @@ Please read the build instructions:
 ## Usage
 The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness) and a session screen. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 
-The QML lives in `res/shell` (installed to `share/husky-panel/shell`; set `FLAKE_SHELL_DIR` to use another copy). It runs on the in-tree `Flake.Runtime` module (`src/runtime`), with no Quickshell dependency. Settings are kept in `~/.config/flakeshell/config.json`.
+The QML lives in `res/shell` (installed to `share/flake-top-panel/shell`; set `FLAKE_SHELL_DIR` to use another copy). It runs on the in-tree `Flake.Runtime` module (`src/runtime`), with no Quickshell dependency. Settings are kept in `~/.config/flakeshell/config.json`.
 
 Bind keys in your compositor to the IPC commands, for example:
 ```sh
-husky-panel ipc call sidebarRight toggle
-husky-panel ipc call sidebarLeft toggle
-husky-panel ipc call session toggle
-husky-panel ipc shortcut barToggle
-husky-panel ipc list            # every target and shortcut
+flake-top-panel ipc call sidebarRight toggle
+flake-top-panel ipc call sidebarLeft toggle
+flake-top-panel ipc call session toggle
+flake-top-panel ipc shortcut barToggle
+flake-top-panel ipc list            # every target and shortcut
 ```
 
 Workspaces, the active window title and night light read Hyprland when it is running; elsewhere a single workspace is shown. The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.

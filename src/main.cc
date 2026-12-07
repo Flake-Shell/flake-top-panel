@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 MarcusPy827
+ * Copyright (C) 2025 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +20,12 @@
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QUrl>
 
 #include "absl/log/initialize.h"
@@ -94,8 +96,39 @@ void LoadWaylandIconTheme() {
 }
 
 
+/**
+ * @brief Moves state and cache directories left by the old executable name.
+ *
+ * @details The program was called husky-panel before, and Qt derives the
+ *          per-application state and cache directories from that name. The
+ *          old directory is renamed only when the new one does not exist yet,
+ *          so this runs once and never overwrites anything.
+ */
+void MigrateLegacyDataDirs() {
+  for (const auto location : {QStandardPaths::StateLocation,
+      QStandardPaths::CacheLocation}) {
+    const QString current = QStandardPaths::writableLocation(location);
+    if (current.isEmpty() || QFileInfo::exists(current)) {
+      continue;
+    }
+    const QString legacy = QFileInfo(current).absolutePath()
+      + QStringLiteral("/husky-panel");
+    if (!QFileInfo(legacy).isDir()) {
+      continue;
+    }
+    if (QDir().rename(legacy, current)) {
+      LOG(INFO) << absl::StrCat("Moved \"", legacy.toStdString(), "\" to \"",
+        current.toStdString(), "\".");
+    } else {
+      LOG(WARNING) << absl::StrCat("Could not move \"", legacy.toStdString(),
+        "\" to \"", current.toStdString(), "\".");
+    }
+  }
+}
+
+
 int main(int argc, char *argv[]) {
-  // `husky-panel ipc ...` talks to a running shell and exits.
+  // `flake-top-panel ipc ...` talks to a running shell and exits.
   if (argc >= 2 && qstrcmp(argv[1], "ipc") == 0) {
     QCoreApplication client(argc, argv);
     return panel::runtime::RunIpcClient(
@@ -125,8 +158,9 @@ int main(int argc, char *argv[]) {
   panel::backend::InitSystemTrayTypes();
 
   QApplication application(argc, argv);
-  application.setApplicationName(QStringLiteral("husky-panel"));
+  application.setApplicationName(QStringLiteral("flake-top-panel"));
   application.setQuitOnLastWindowClosed(false);
+  MigrateLegacyDataDirs();
   LoadWaylandIconTheme();
   LoadIconFonts();
 

@@ -12,7 +12,7 @@ workspace.windowActivated.connect(function(window) {
   console.log("marcus.panel.util.AppBridge Window has been changed into: "
     + name);
 
-  var isPanel = name === "husky-panel" || appid === "husky-panel"
+  var isPanel = name === "flake-top-panel" || appid === "flake-top-panel"
     || name === "HuskyPanel" || appid === "HuskyPanel";
   if (!isPanel) {
     callDBus("marcus.panel.util.AppBridge", "/AppBridge",

@@ -38,7 +38,7 @@ on-screen display and the session screen were taken. Directory mapping:
 ## Modifications (GPL-3.0 §5(a))
 
 Every file derived from upstream carries an SPDX header saying whether it was
-modified. Files were modified in **December 2026** by MarcusPy827 for Flake Top Panel:
+modified. Files were modified in **December 2026** by CharOfString <root@charofstring.cc> for Flake Top Panel:
 
 - Ported from Quickshell to Flake Top Panel's own `Flake.Runtime` QML module:
   module imports renamed (`qs.*` → `flake.*`, `Quickshell*` → `Flake.Runtime`),
@@ -96,5 +96,5 @@ identify the matching system or service, and imply no endorsement.
 ## Source
 
 The shell is shipped as QML source, installed to
-`share/husky-panel/shell`. The full source of Flake Top Panel, including the
+`share/flake-top-panel/shell`. The full source of Flake Top Panel, including the
 `Flake.Runtime` C++ code, is at https://github.com/Flake-Shell/flake-top-panel.

@@ -59,7 +59,7 @@ jobs:
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: husky-panel-deb-${{ matrix.arch }}
+          name: flake-top-panel-deb-${{ matrix.arch }}
           path: deb-output/
           if-no-files-found: error
           retention-days: 30

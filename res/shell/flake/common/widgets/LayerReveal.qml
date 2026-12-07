@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 MarcusPy827
+// SPDX-FileCopyrightText: 2026 CharOfString <root@charofstring.cc>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick

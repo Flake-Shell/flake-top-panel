@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: end-4 and the dots-hyprland contributors <https://github.com/end-4/dots-hyprland>
-// SPDX-FileCopyrightText: 2026 MarcusPy827
+// SPDX-FileCopyrightText: 2026 CharOfString <root@charofstring.cc>
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // Loads the shell's panels; modelled on shell.qml and

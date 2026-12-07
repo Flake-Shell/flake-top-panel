@@ -23,7 +23,7 @@ chmod a+x ./scripts/configure_ecm.sh
 
 If you see the log output:
 ```bash
-[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/husky-panel/build/ecm-build/" now.
+[ OK ] ECM should be built and available in "/home/marcus/Desktop/Repository/Private/flake-top-panel/build/ecm-build/" now.
 ```
 
 ... then ECM modules are ready to use for next steps!!
@@ -45,16 +45,16 @@ Then create the source tarball and build the RPM:
 ```bash
 rpmdev-setuptree
 APP_VERSION=1.0.0
-tar czf ~/rpmbuild/SOURCES/husky-panel-${APP_VERSION}.tar.gz \
+tar czf ~/rpmbuild/SOURCES/flake-top-panel-${APP_VERSION}.tar.gz \
     --exclude='.git' \
-    --transform "s,^\./,husky-panel-${APP_VERSION}/," .
-cp fedora/husky-panel.spec ~/rpmbuild/SPECS/
-rpmbuild -ba ~/rpmbuild/SPECS/husky-panel.spec
+    --transform "s,^\./,flake-top-panel-${APP_VERSION}/," .
+cp fedora/flake-top-panel.spec ~/rpmbuild/SPECS/
+rpmbuild -ba ~/rpmbuild/SPECS/flake-top-panel.spec
 ```
 
 Then install the built package:
 ```bash
-sudo dnf install ~/rpmbuild/RPMS/x86_64/husky-panel-*.rpm
+sudo dnf install ~/rpmbuild/RPMS/x86_64/flake-top-panel-*.rpm
 ```
 
 ## Build & Installation (Skipping Building The RPM Package)

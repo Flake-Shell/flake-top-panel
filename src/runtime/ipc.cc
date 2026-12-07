@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -204,9 +204,9 @@ int RunIpcClient(const QStringList& args) {
   auto usage = []() {
     std::fprintf(stderr,
       "Usage:\n"
-      "  husky-panel ipc call <target> <function> [args...]\n"
-      "  husky-panel ipc shortcut <name> [press|release]\n"
-      "  husky-panel ipc list\n");
+      "  flake-top-panel ipc call <target> <function> [args...]\n"
+      "  flake-top-panel ipc shortcut <name> [press|release]\n"
+      "  flake-top-panel ipc list\n");
     return 2;
   };
   if (args.isEmpty()) return usage();

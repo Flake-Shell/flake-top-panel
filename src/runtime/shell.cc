@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MarcusPy827
+ * Copyright (C) 2026 CharOfString <root@charofstring.cc>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -120,7 +120,7 @@ Shell* Shell::Instance() {
  *
  * @details Lookup order: the @c FLAKE_SHELL_DIR environment variable, the
  *          installed data directory next to the executable
- *          (<prefix>/share/husky-panel/shell), the XDG data directories and
+ *          (<prefix>/share/flake-top-panel/shell), the XDG data directories and
  *          finally the source tree the binary was built from.
  * @return (QString) Absolute path of the directory containing shell.qml.
  */
@@ -134,12 +134,12 @@ QString Shell::ResolveShellRoot() {
   if (has_shell(from_env)) return QDir(from_env).absolutePath();
 
   const QString next_to_exe = QDir(QCoreApplication::applicationDirPath()
-    + "/../share/husky-panel/shell").absolutePath();
+    + "/../share/flake-top-panel/shell").absolutePath();
   if (has_shell(next_to_exe)) return next_to_exe;
 
   for (const QString& dir : QStandardPaths::standardLocations(
       QStandardPaths::GenericDataLocation)) {
-    const QString candidate = dir + "/husky-panel/shell";
+    const QString candidate = dir + "/flake-top-panel/shell";
     if (has_shell(candidate)) return candidate;
   }
 

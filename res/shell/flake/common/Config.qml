@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: end-4 and the dots-hyprland contributors <https://github.com/end-4/dots-hyprland>
-// SPDX-FileCopyrightText: 2026 MarcusPy827
+// SPDX-FileCopyrightText: 2026 CharOfString <root@charofstring.cc>
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
@@ -246,7 +246,7 @@ Singleton {
                 property int cornerStyle: 0 // 0: Hug | 1: Float | 2: Plain rectangle
                 property bool floatStyleShadow: true // Show shadow behind bar when cornerStyle == 1 (Float)
                 property bool borderless: false // true for no grouping of items
-                property string topLeftIcon: "spark" // Options: "distro" or any icon name in share/husky-panel/shell/assets/icons
+                property string topLeftIcon: "spark" // Options: "distro" or any icon name in share/flake-top-panel/shell/assets/icons
                 property bool showBackground: true
                 property bool verbose: true
                 property bool vertical: false

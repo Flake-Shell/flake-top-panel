@@ -27,3 +27,6 @@ arch/*.tar.gz
 
 # Notes
 private/*
+
+# Builds
+build/*

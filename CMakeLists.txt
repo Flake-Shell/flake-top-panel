@@ -399,7 +399,7 @@ target_link_libraries(HuskyPanel
 )
 
 set_target_properties(HuskyPanel PROPERTIES
-  OUTPUT_NAME husky-panel
+  OUTPUT_NAME flake-top-panel
 )
 
 include(GNUInstallDirs)
@@ -409,7 +409,7 @@ target_compile_definitions(HuskyPanel PRIVATE
   FLAKE_SHELL_SOURCE_DIR="${CMAKE_SOURCE_DIR}/res/shell"
 )
 install(DIRECTORY res/shell/
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/husky-panel/shell
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/flake-top-panel/shell
   USE_SOURCE_PERMISSIONS
 )
 
