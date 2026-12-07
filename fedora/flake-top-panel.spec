@@ -67,7 +67,6 @@ bazel build --config=release //:install
 
 %install
 bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildroot}
-bazel shutdown
 
 %files
 %license COPYING NOTICE.md res/shell/licenses/MIT-fuzzysort.txt res/shell/licenses/Apache-2.0.txt

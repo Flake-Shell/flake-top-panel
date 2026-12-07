@@ -61,7 +61,6 @@ check() {
 package() {
     cd "$(_srcroot)"
     bazel run --config=release //:install -- --prefix=/usr --destdir="$pkgdir"
-    bazel shutdown
     install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
     install -Dm644 NOTICE.md "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/shell" res/shell/licenses/*

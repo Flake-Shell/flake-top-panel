@@ -20,7 +20,6 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	$(BAZEL) run $(BAZEL_FLAGS) //:install -- --prefix=/usr --destdir=$(CURDIR)/debian/flake-top-panel
-	$(BAZEL) shutdown
 
 override_dh_auto_clean:
 	rm -f bazel-bin bazel-out bazel-testlogs bazel-flake-top-panel
