@@ -1,6 +1,8 @@
 # Flake Top Panel
 一个整体式的顶栏，带来`Illogical Impluse`的外观并移除了对QuickShell和Hyprland的依赖，以在堆叠式的FlakeWM使用。
 
+![屏幕截图](./docs/screenshots/screenshot.png)
+
 ### 依赖
 * Qt 6.8+
 * Layer-Shell-Qt
