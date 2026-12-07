@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: HuskyPanel
-Source: https://github.com/MarcusPy827/Husky-Panel
+Source: https://github.com/Flake-Shell/flake-top-panel
 
 Files: *
 Copyright: 2025-2026 MarcusPy827

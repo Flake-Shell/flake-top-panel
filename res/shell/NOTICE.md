@@ -92,4 +92,4 @@ identify the matching system or service, and imply no endorsement.
 
 The shell is shipped as QML source, installed to
 `share/husky-panel/shell`. The full source of HuskyPanel, including the
-`Flake.Runtime` C++ code, is at https://github.com/MarcusPy827/Husky-Panel.
+`Flake.Runtime` C++ code, is at https://github.com/Flake-Shell/flake-top-panel.
