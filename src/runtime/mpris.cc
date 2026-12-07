@@ -346,22 +346,27 @@ void MprisPlayer::quit() {
 Mpris::Mpris(QObject* parent)
     : QObject(parent), players_(new ObjectListModel(this)) {
   QDBusConnection bus = QDBusConnection::sessionBus();
-  watcher_ = new QDBusServiceWatcher(this);
-  watcher_->setConnection(bus);
-  watcher_->setWatchMode(QDBusServiceWatcher::WatchForOwnerChange);
-  watcher_->addWatchedService(QString::fromLatin1(kPrefix) + '*');
-  connect(watcher_, &QDBusServiceWatcher::serviceOwnerChanged, this,
-    [this](const QString& service, const QString& old_owner,
-        const QString& new_owner) {
-      if (!old_owner.isEmpty()) RemovePlayer(service);
-      if (!new_owner.isEmpty()) AddPlayer(service);
-    });
+  // Listen to the bus itself: QDBusServiceWatcher does not reliably match
+  // a wildcard like "org.mpris.MediaPlayer2.*", so players started after
+  // the shell were missed.
+  bus.connect(QStringLiteral("org.freedesktop.DBus"),
+    QStringLiteral("/org/freedesktop/DBus"),
+    QStringLiteral("org.freedesktop.DBus"),
+    QStringLiteral("NameOwnerChanged"), this,
+    SLOT(OnNameOwnerChanged(QString, QString, QString)));
 
   if (bus.interface() == nullptr) return;
   const QStringList names = bus.interface()->registeredServiceNames().value();
   for (const QString& name : names) {
     if (name.startsWith(QLatin1String(kPrefix))) AddPlayer(name);
   }
+}
+
+void Mpris::OnNameOwnerChanged(const QString& name,
+    const QString& old_owner, const QString& new_owner) {
+  if (!name.startsWith(QLatin1String(kPrefix))) return;
+  if (!old_owner.isEmpty()) RemovePlayer(name);
+  if (!new_owner.isEmpty()) AddPlayer(name);
 }
 
 void Mpris::AddPlayer(const QString& service) {

@@ -18,7 +18,6 @@
 #ifndef SRC_RUNTIME_MPRIS_H_
 #define SRC_RUNTIME_MPRIS_H_
 
-#include <QDBusServiceWatcher>
 #include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
@@ -200,12 +199,15 @@ class Mpris : public QObject {
 
   ObjectListModel* Players() const { return players_; }
 
+ private slots:
+  void OnNameOwnerChanged(const QString& name, const QString& old_owner,
+    const QString& new_owner);
+
  private:
   void AddPlayer(const QString& service);
   void RemovePlayer(const QString& service);
 
   ObjectListModel* players_;
-  QDBusServiceWatcher* watcher_;
   QHash<QString, MprisPlayer*> by_service_;
 };
 
