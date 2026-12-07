@@ -72,6 +72,9 @@ modified. Files were modified in **December 2026** by CharOfString <root@charofs
   `ScreenCapture` (wlr-screencopy) instead of grim; trimmed to rectangle
   screenshots copied to the clipboard (window and content regions, circle
   selection, search, OCR, annotation and recording left out).
+- Active window: outside Hyprland the window comes from wlr-foreign-toplevel
+  and the workspace number from the runtime's `WorkspaceManager`
+  (ext-workspace).
 
 Files added by Flake Top Panel: `shell.qml`, `runtime/*.qml`,
 `flake/sidebarLeft/aiChat/CodeHighlighter.qml`,

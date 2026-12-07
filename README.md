@@ -24,7 +24,7 @@ Please read the build instructions:
 * For Fedora: **[Fedora Build Instructions](./docs/build_instructions/Fedora.en.md)**.
 
 ## Usage
-The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness) and a session screen. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
+The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness), a session screen, an on-screen keyboard and a region screenshot tool. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 
 The QML lives in `res/shell` (installed to `share/flake-top-panel/shell`; set `FLAKE_SHELL_DIR` to use another copy). It runs on the in-tree `Flake.Runtime` module (`src/runtime`), with no Quickshell dependency. Settings are kept in `~/.config/flakeshell/config.json`.
 
@@ -33,11 +33,23 @@ Bind keys in your compositor to the IPC commands, for example:
 flake-top-panel ipc call sidebarRight toggle
 flake-top-panel ipc call sidebarLeft toggle
 flake-top-panel ipc call session toggle
+flake-top-panel ipc call osk toggle            # on-screen keyboard
+flake-top-panel ipc call region screenshot     # drag for a region, click for the screen
 flake-top-panel ipc shortcut barToggle
 flake-top-panel ipc list            # every target and shortcut
 ```
 
-Workspaces, the active window title and night light read Hyprland when it is running; elsewhere a single workspace is shown. The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.
+Workspaces, the active window and night light read Hyprland when it is running. Elsewhere the shell uses what the compositor offers:
+
+| Feature | Outside Hyprland |
+| --- | --- |
+| Active window (left of the bar) | wlr-foreign-toplevel: the app id over the app's name from its `.desktop` file, not the window title; the GXDE desktop counts as no window |
+| Workspace number | ext-workspace (`ext_workspace_manager_v1`) |
+| Night light, brightness | FlakeWM's D-Bus (`top.gxde.Wlcom.NightMode`, `top.gxde.Wlcom.Screen`) |
+| On-screen keyboard | `zwp_virtual_keyboard_v1`, with a US layout |
+| Region screenshot | wlr-screencopy; copied to the clipboard, and saved to `screenSnip.savePath` when set |
+
+The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

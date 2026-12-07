@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; outside
+// Hyprland it shows the window from wlr-foreign-toplevel and the workspace from
+// ext-workspace.
 // See NOTICE.md in the shell directory.
 
 import flake.services
@@ -23,6 +25,18 @@ Item {
     property bool focusingThisMonitor: HyprlandData.activeWorkspace?.monitor == monitor?.name
     property var biggestWindow: HyprlandData.biggestWindowForWorkspace(HyprlandData.monitors[root.monitor?.id]?.activeWorkspace.id)
 
+    // Outside Hyprland the active window comes from wlr-foreign-toplevel
+    // (ToplevelManager's fallback) and the workspace from ext-workspace.
+    readonly property bool hyprland: Hyprland.available
+    // What GXDE reports when the desktop itself has the focus.
+    readonly property string desktopAppId: "gxde-desktop-panel"
+    readonly property bool windowShown: hyprland
+        ? !!(focusingThisMonitor && activeWindow?.activated && biggestWindow)
+        : !!(activeWindow?.activated && activeWindow.appId !== desktopAppId)
+    readonly property int workspaceNumber: hyprland
+        ? (monitor?.activeWorkspace?.id ?? 1)
+        : Math.max(1, WorkspaceManager.active)
+
     implicitWidth: colLayout.implicitWidth
 
     ColumnLayout {
@@ -38,7 +52,7 @@ Item {
             font.pixelSize: Appearance.font.pixelSize.smaller
             color: Appearance.colors.colSubtext
             elide: Text.ElideRight
-            text: root.focusingThisMonitor && root.activeWindow?.activated && root.biggestWindow ? 
+            text: root.windowShown ?
                 root.activeWindow?.appId :
                 (root.biggestWindow?.class) ?? Translation.tr("Desktop")
 
@@ -49,9 +63,9 @@ Item {
             font.pixelSize: Appearance.font.pixelSize.small
             color: Appearance.colors.colOnLayer0
             elide: Text.ElideRight
-            text: root.focusingThisMonitor && root.activeWindow?.activated && root.biggestWindow ? 
+            text: root.windowShown ?
                 root.activeWindow?.title :
-                (root.biggestWindow?.title) ?? `${Translation.tr("Workspace")} ${monitor?.activeWorkspace?.id ?? 1}`
+                (root.biggestWindow?.title) ?? `${Translation.tr("Workspace")} ${root.workspaceNumber}`
         }
 
     }

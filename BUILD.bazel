@@ -61,7 +61,19 @@ _WLR_SCREENCOPY = qt_wayland_client_protocol(
     protocol = "protocols/wlr-screencopy-unstable-v1.xml",
 )
 
-_PROTOCOLS = [_WLR_FOREIGN_TOPLEVEL, _VIRTUAL_KEYBOARD, _WLR_SCREENCOPY]
+# The bar's workspace indicator follows the compositor's workspaces with it.
+_EXT_WORKSPACE = qt_wayland_client_protocol(
+    name = "ext_workspace",
+    build_macro = "QT_BUILD_FLAKE_TOP_PANEL_LIB",
+    protocol = "protocols/ext-workspace-v1.xml",
+)
+
+_PROTOCOLS = [
+    _WLR_FOREIGN_TOPLEVEL,
+    _VIRTUAL_KEYBOARD,
+    _WLR_SCREENCOPY,
+    _EXT_WORKSPACE,
+]
 
 qt_rcc(
     name = "resources",

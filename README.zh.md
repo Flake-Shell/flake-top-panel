@@ -22,7 +22,7 @@
 * 对于Fedora: **[在基于Fedora上构建](./docs/build_instructions/Fedora.zh.md)**.
 
 ## 如何使用
-本 Shell 包含状态栏、左右两个滑动侧边栏、通知弹窗、屏幕指示器（音量、亮度）和会话界面。点击状态栏左端打开左侧栏（AI 对话、翻译、动漫图库），点击右端打开右侧栏（快捷开关、滑块、通知、日历、待办、计时器、Wi-Fi/蓝牙/音频对话框）。右键托盘图标即可打开其菜单。
+本 Shell 包含状态栏、左右两个滑动侧边栏、通知弹窗、屏幕指示器（音量、亮度）、会话界面、屏幕键盘和区域截图。点击状态栏左端打开左侧栏（AI 对话、翻译、动漫图库），点击右端打开右侧栏（快捷开关、滑块、通知、日历、待办、计时器、Wi-Fi/蓝牙/音频对话框）。右键托盘图标即可打开其菜单。
 
 QML 位于 `res/shell`（安装到 `share/flake-top-panel/shell`；可用 `FLAKE_SHELL_DIR` 指定其他位置），运行在项目内置的 `Flake.Runtime` 模块（`src/runtime`）之上，不依赖 Quickshell。设置保存在 `~/.config/flakeshell/config.json`。
 
@@ -31,11 +31,23 @@ QML 位于 `res/shell`（安装到 `share/flake-top-panel/shell`；可用 `FLAKE
 flake-top-panel ipc call sidebarRight toggle
 flake-top-panel ipc call sidebarLeft toggle
 flake-top-panel ipc call session toggle
+flake-top-panel ipc call osk toggle            # 屏幕键盘
+flake-top-panel ipc call region screenshot     # 拖动截取区域，单击截取整个屏幕
 flake-top-panel ipc shortcut barToggle
 flake-top-panel ipc list            # 列出所有目标与快捷键
 ```
 
-工作区、当前窗口标题和夜间模式在 Hyprland 下读取 Hyprland 的状态；其他环境下只显示一个工作区。当没有其他通知守护进程时，本 Shell 会接管 `org.freedesktop.Notifications`。
+工作区、当前窗口和夜间模式在 Hyprland 下读取 Hyprland 的状态。其他环境下使用合成器提供的接口：
+
+| 功能 | Hyprland 以外 |
+| --- | --- |
+| 当前窗口（状态栏左侧） | wlr-foreign-toplevel：上行为 app id，下行为 `.desktop` 文件中的应用名，而非窗口标题；GXDE 桌面视为没有窗口 |
+| 工作区编号 | ext-workspace（`ext_workspace_manager_v1`） |
+| 夜间模式、亮度 | FlakeWM 的 D-Bus（`top.gxde.Wlcom.NightMode`、`top.gxde.Wlcom.Screen`） |
+| 屏幕键盘 | `zwp_virtual_keyboard_v1`，按美式键盘布局 |
+| 区域截图 | wlr-screencopy；复制到剪贴板，设置了 `screenSnip.savePath` 时另存一份 |
+
+当没有其他通知守护进程时，本 Shell 会接管 `org.freedesktop.Notifications`。
 
 ## 里程碑
 - [ ] 控制中心
