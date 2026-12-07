@@ -117,4 +117,15 @@
 #define DBUS_BLUEZ_ADAPTER_INTERFACE "org.bluez.Adapter1"
 #define DBUS_BLUEZ_DEVICE_INTERFACE "org.bluez.Device1"
 
+// FlakeWM nightmode/gamma D-Bus services
+#define DBUS_FLAKEWM_NIGHT_MODE_SERVICE "top.gxde.Wlcom.NightMode"
+#define DBUS_FLAKEWM_NIGHT_MODE_PATH "/top/gxde/Wlcom/NightMode"
+#define DBUS_FLAKEWM_NIGHT_MODE_INTERFACE "top.gxde.Wlcom.NightMode"
+#define DBUS_FLAKEWM_SCREEN_SERVICE "top.gxde.Wlcom.Screen"
+#define DBUS_FLAKEWM_SCREEN_PATH "/top/gxde/Wlcom/Screen"
+#define DBUS_FLAKEWM_SCREEN_INTERFACE "top.gxde.Wlcom.Screen"
+#define DBUS_FLAKEWM_OUTPUT_SERVICE "com.kylin.Wlcom"
+#define DBUS_FLAKEWM_OUTPUT_PATH "/com/kylin/Wlcom/Output"
+#define DBUS_FLAKEWM_OUTPUT_INTERFACE "com.kylin.Wlcom.Output"
+
 #endif  // SRC_UTILS_DBUS_DEF_H_

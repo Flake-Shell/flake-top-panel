@@ -34,3 +34,6 @@ private/*
 
 # Builds
 build/*
+
+# Debugging
+nohup.out

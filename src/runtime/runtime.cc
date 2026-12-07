@@ -39,6 +39,7 @@
 #include "src/runtime/desktop_entries.h"
 #include "src/runtime/enums.h"
 #include "src/runtime/file_view.h"
+#include "src/runtime/flake_wm.h"
 #include "src/runtime/hyprland.h"
 #include "src/runtime/ipc.h"
 #include "src/runtime/material_scheme.h"
@@ -166,6 +167,7 @@ void RegisterRuntime(QObject* owner, QQmlEngine& engine,
   Instance(kRuntime, "ToplevelManager", new ToplevelManager(owner));
   Instance(kRuntime, "DesktopEntries", new DesktopEntries(owner));
   Instance(kRuntime, "MaterialScheme", new MaterialScheme(owner));
+  Instance(kRuntime, "FlakeWm", new FlakeWm(owner));
 
   RegisterQmlShims(shell_root);
 
