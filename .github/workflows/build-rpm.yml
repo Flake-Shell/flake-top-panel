@@ -5,11 +5,9 @@
 name: Build RPM
 
 on:
-  # Build for any tag (every GitHub Release is backed by a tag, so this
-  # covers releases too), or by hand with "Run workflow".
-  push:
-    tags: ["**"]
+  # By hand with "Run workflow", or from release.yml when any tag is pushed.
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   build-rpm-fedora:
@@ -95,7 +93,10 @@ jobs:
 
           mkdir -p rpms
           find ~/rpmbuild/RPMS  -name '*.rpm' -exec cp {} rpms/ \;
-          find ~/rpmbuild/SRPMS -name '*.rpm' -exec cp {} rpms/ \;
+          # The source RPM is the same on every architecture: keep one.
+          if [ "${{ matrix.arch }}" = x86_64 ]; then
+            find ~/rpmbuild/SRPMS -name '*.rpm' -exec cp {} rpms/ \;
+          fi
 
       - name: Upload RPM artifacts
         uses: actions/upload-artifact@v4
