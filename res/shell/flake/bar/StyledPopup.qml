@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; can be
+// held open by its user instead of by hover.
 // See NOTICE.md in the shell directory.
 
 import flake.common
@@ -21,10 +22,12 @@ Scope {
     default property Item contentItem
     property real popupBackgroundMargin: 0
     property alias active: popupLoader.active
+    // Shown while this is true: by default while the target is hovered.
+    property bool open: !!(root.hoverTarget && root.hoverTarget.containsMouse)
     readonly property alias item: popupLoader.item
 
     readonly property LayerReveal reveal: LayerReveal {
-        open: !!(root.hoverTarget && root.hoverTarget.containsMouse)
+        open: root.open
         window: popupLoader.item
     }
 

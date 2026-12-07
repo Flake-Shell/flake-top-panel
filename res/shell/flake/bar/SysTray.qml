@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; the
+// overflow menu opens on click.
 // See NOTICE.md in the shell directory.
 
 import QtQuick
@@ -119,7 +120,9 @@ Item {
             StyledPopup {
                 id: overflowPopup
                 hoverTarget: trayOverflowButton
-                active: root.trayOverflowOpen && root.unpinnedItems.length > 0
+                // Opened by a click, not by hovering: the pointer has to
+                // leave the button to reach the icons.
+                open: root.trayOverflowOpen && root.unpinnedItems.length > 0
 
                 GridLayout {
                     id: trayOverflowLayout
