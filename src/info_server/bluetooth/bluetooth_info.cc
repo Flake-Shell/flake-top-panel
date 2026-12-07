@@ -24,6 +24,9 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDBusReply>
+#include <QDBusInterface>
+#include <QDBusObjectPath>
+#include <QDBusVariant>
 
 #include "absl/log/log.h"
 #include "src/utils/dbus_def.h"
@@ -189,6 +192,188 @@ void BluetoothInfo::SelectAdapter(const QString& path) {
  *        connect.
  * @return void.
  */
+
+/**
+ * @brief Returns the BlueZ object path of a device.
+ *
+ * @param address (const QString&) The device MAC address.
+ * @return (QString) The object path, or empty if unknown.
+ */
+
+QString BluetoothInfo::PathForAddress(const QString& address) const {
+  for (auto it = managed_objects_.begin();
+      it != managed_objects_.end(); ++it) {
+    auto dev_it = it->find(DBUS_BLUEZ_DEVICE_INTERFACE);
+    if (dev_it == it->end()) continue;
+    if (dev_it->value(QStringLiteral("Address")).toString() == address) {
+      return it.key();
+    }
+  }
+  return QString();
+}
+
+
+/**
+ * @brief Returns all devices of the selected adapter.
+ *
+ * @return (QVariantList) See the header for the keys of each entry.
+ */
+
+QVariantList BluetoothInfo::GetAllDevices() const {
+  QVariantList result;
+  if (selected_adapter_path_.isEmpty()) return result;
+  const QString prefix = selected_adapter_path_ + QStringLiteral("/dev_");
+
+  for (auto it = managed_objects_.begin();
+      it != managed_objects_.end(); ++it) {
+    if (!it.key().startsWith(prefix)) continue;
+    auto dev_it = it->find(DBUS_BLUEZ_DEVICE_INTERFACE);
+    if (dev_it == it->end()) continue;
+
+    const QVariantMap& props = *dev_it;
+    const QString address = props.value(QStringLiteral("Address")).toString();
+    QString name = props.value(QStringLiteral("Alias")).toString();
+    if (name.isEmpty()) name = props.value(QStringLiteral("Name")).toString();
+    if (name.isEmpty()) name = address;
+    const bool connected = props.value(QStringLiteral("Connected")).toBool();
+    const bool paired = props.value(QStringLiteral("Paired")).toBool();
+    const QString bluez_icon = props.value(QStringLiteral("Icon")).toString();
+
+    DeviceState state = connected ? DeviceState::kConnected
+      : DeviceState::kPaired;
+    auto ovr = device_state_overrides_.find(address);
+    if (ovr != device_state_overrides_.end()) state = ovr.value();
+
+    QVariantMap entry;
+    entry[QStringLiteral("address")] = address;
+    entry[QStringLiteral("name")] = name;
+    entry[QStringLiteral("path")] = it.key();
+    entry[QStringLiteral("icon")] = IconForDevice(bluez_icon);
+    entry[QStringLiteral("systemIcon")] = bluez_icon;
+    entry[QStringLiteral("connected")] = connected;
+    entry[QStringLiteral("paired")] = paired;
+    entry[QStringLiteral("trusted")] =
+      props.value(QStringLiteral("Trusted")).toBool();
+    entry[QStringLiteral("state")] = StateString(state);
+
+    auto battery_it = it->find(QStringLiteral("org.bluez.Battery1"));
+    const bool has_battery = battery_it != it->end();
+    entry[QStringLiteral("batteryAvailable")] = has_battery;
+    entry[QStringLiteral("battery")] = has_battery
+      ? battery_it->value(QStringLiteral("Percentage")).toDouble() / 100.0
+      : 0.0;
+    result.append(entry);
+  }
+  return result;
+}
+
+
+/**
+ * @brief Returns whether the selected adapter is discovering.
+ *
+ * @return (bool) @c true while scanning.
+ */
+
+bool BluetoothInfo::GetDiscovering() const {
+  auto it = managed_objects_.find(selected_adapter_path_);
+  if (it == managed_objects_.end()) return false;
+  auto iface_it = it->find(DBUS_BLUEZ_ADAPTER_INTERFACE);
+  if (iface_it == it->end()) return false;
+  return iface_it->value(QStringLiteral("Discovering")).toBool();
+}
+
+
+/**
+ * @brief Starts or stops discovery on the selected adapter.
+ *
+ * @param discovering (bool) @c true to start scanning.
+ * @return void.
+ */
+
+void BluetoothInfo::SetDiscovering(bool discovering) {
+  if (selected_adapter_path_.isEmpty()) return;
+  QDBusInterface adapter(DBUS_BLUEZ_SERVICE, selected_adapter_path_,
+    DBUS_BLUEZ_ADAPTER_INTERFACE, bus_);
+  adapter.asyncCall(discovering ? QStringLiteral("StartDiscovery")
+    : QStringLiteral("StopDiscovery"));
+}
+
+
+/**
+ * @brief Pairs with a device, trusts it and connects to it.
+ *
+ * @param address (const QString&) The device MAC address.
+ * @return void.
+ */
+
+void BluetoothInfo::PairDevice(const QString& address) {
+  const QString path = PathForAddress(address);
+  if (path.isEmpty()) return;
+
+  device_state_overrides_[address] = DeviceState::kConnecting;
+  RebuildDevices();
+  emit DevicesChanged();
+
+  QDBusInterface dev_iface(DBUS_BLUEZ_SERVICE, path,
+    DBUS_BLUEZ_DEVICE_INTERFACE, bus_);
+  dev_iface.setTimeout(60000);
+  auto* watcher = new QDBusPendingCallWatcher(
+    dev_iface.asyncCall(QStringLiteral("Pair")), this);
+  connect(watcher, &QDBusPendingCallWatcher::finished,
+    this, [this, address, watcher]() {
+      QDBusPendingReply<> reply = *watcher;
+      watcher->deleteLater();
+      device_state_overrides_.remove(address);
+      if (reply.isError()) {
+        LOG(WARNING) << absl::StrFormat(
+          "BluetoothInfo: Pair() failed for \"%s\": %s",
+          address.toStdString(), reply.error().message().toStdString());
+        device_state_overrides_[address] = DeviceState::kFailed;
+        RebuildDevices();
+        emit DevicesChanged();
+        return;
+      }
+      SetTrusted(address, true);
+      ConnectDevice(address);
+    });
+}
+
+
+/**
+ * @brief Removes a device from the selected adapter.
+ *
+ * @param address (const QString&) The device MAC address.
+ * @return void.
+ */
+
+void BluetoothInfo::RemoveDevice(const QString& address) {
+  const QString path = PathForAddress(address);
+  if (path.isEmpty() || selected_adapter_path_.isEmpty()) return;
+  QDBusInterface adapter(DBUS_BLUEZ_SERVICE, selected_adapter_path_,
+    DBUS_BLUEZ_ADAPTER_INTERFACE, bus_);
+  adapter.asyncCall(QStringLiteral("RemoveDevice"),
+    QVariant::fromValue(QDBusObjectPath(path)));
+}
+
+
+/**
+ * @brief Sets the Trusted flag of a device.
+ *
+ * @param address (const QString&) The device MAC address.
+ * @param trusted (bool) The new value.
+ * @return void.
+ */
+
+void BluetoothInfo::SetTrusted(const QString& address, bool trusted) {
+  const QString path = PathForAddress(address);
+  if (path.isEmpty()) return;
+  QDBusInterface props(DBUS_BLUEZ_SERVICE, path,
+    QStringLiteral("org.freedesktop.DBus.Properties"), bus_);
+  props.asyncCall(QStringLiteral("Set"),
+    QStringLiteral(DBUS_BLUEZ_DEVICE_INTERFACE), QStringLiteral("Trusted"),
+    QVariant::fromValue(QDBusVariant(trusted)));
+}
+
 
 void BluetoothInfo::ConnectDevice(const QString& address) {
   // Find the device path for this address.

@@ -33,6 +33,7 @@
 
 #include "src/info_server/tray_handler/tray_def.h"
 #include "src/components/system_tray/tray_icon_item.h"
+#include "src/runtime/menu_model.h"
 
 namespace panel {
 namespace frontend {
@@ -108,11 +109,10 @@ TrayIconItem::TrayIconItem(const QString& service, QObject* parent)
   QString menu_path = menu_path_raw.value<QDBusObjectPath>().path();
   if (!menu_path.isEmpty() && menu_path != QLatin1String("/")) {
     menu_importer_ = new DBusMenuImporter(real_service_, menu_path, this);
-    // Disable the default aboutToShow auto-fetch; we'll populate on demand.
-    if (menu_importer_->menu()) {
-      disconnect(menu_importer_->menu(), SIGNAL(aboutToShow()),
-        menu_importer_, SLOT(slotMenuAboutToShow()));
-    }
+    // The menu is rendered in QML (see runtime::MenuOpener), which emits
+    // aboutToShow to let the importer fetch the current layout. Create the
+    // menu now: ~DBusMenuImporter() calls deleteLater() on it unchecked.
+    menu_importer_->menu();
   }
 
   title_  = dbus_->property("Title").toString();
@@ -126,6 +126,22 @@ TrayIconItem::TrayIconItem(const QString& service, QObject* parent)
     UpdateStatus(initial_status);
   }
 }
+
+QString TrayIconItem::GetIconUrl() const {
+  if (icon_key_ < 0) return QString();
+  return QStringLiteral("image://trayicon/%1/%2").arg(icon_key_)
+    .arg(icon_revision_);
+}
+
+
+QObject* TrayIconItem::GetMenu() {
+  if (menu_entry_ == nullptr && menu_importer_ != nullptr &&
+      menu_importer_->menu() != nullptr) {
+    menu_entry_ = new runtime::MenuEntry(menu_importer_->menu(), this);
+  }
+  return menu_entry_;
+}
+
 
 void TrayIconItem::Activate(int, int) {
   // Use QCursor::pos() for reliable screen coordinates under Wayland.
@@ -201,7 +217,8 @@ void TrayIconItem::UpdateIcon() {
       } else {
         icon_image_ = OverrideDarkIcons(img);
       }
-      emit IconChanged();
+      ++icon_revision_;
+  emit IconChanged();
       return;
     }
   }
@@ -268,7 +285,8 @@ void TrayIconItem::UpdateIcon() {
       best_image = best_image.scaled(kTargetSize, kTargetSize,
         Qt::KeepAspectRatio, Qt::SmoothTransformation);
     icon_image_ = OverrideDarkIcons(best_image);
-    emit IconChanged();
+    ++icon_revision_;
+  emit IconChanged();
   }
 }
 

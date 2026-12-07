@@ -181,6 +181,36 @@ void BluetoothHandler::disconnectDevice(const QString& address) {
  * @return void.
  */
 
+QVariantList BluetoothHandler::GetAllDevices() const {
+  return bluetooth_info_->GetAllDevices();
+}
+
+
+bool BluetoothHandler::GetDiscovering() const {
+  return bluetooth_info_->GetDiscovering();
+}
+
+
+void BluetoothHandler::setDiscovering(bool discovering) {
+  bluetooth_info_->SetDiscovering(discovering);
+}
+
+
+void BluetoothHandler::pairDevice(const QString& address) {
+  bluetooth_info_->PairDevice(address);
+}
+
+
+void BluetoothHandler::forgetDevice(const QString& address) {
+  bluetooth_info_->RemoveDevice(address);
+}
+
+
+void BluetoothHandler::setTrusted(const QString& address, bool trusted) {
+  bluetooth_info_->SetTrusted(address, trusted);
+}
+
+
 void BluetoothHandler::openPairingSettings() {
   struct Candidate {
     const char* program;

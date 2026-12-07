@@ -46,6 +46,10 @@ class BluetoothHandler : public QObject {
     READ GetDevices
     NOTIFY DevicesChanged)
 
+  Q_PROPERTY(QVariantList allDevices READ GetAllDevices
+    NOTIFY DevicesChanged)
+  Q_PROPERTY(bool discovering READ GetDiscovering WRITE setDiscovering
+    NOTIFY AdaptersChanged)
   Q_PROPERTY(QString btIcon
     READ GetBtIcon
     NOTIFY DevicesChanged)
@@ -66,6 +70,12 @@ class BluetoothHandler : public QObject {
   Q_INVOKABLE void connectDevice(const QString& address);
   Q_INVOKABLE void disconnectDevice(const QString& address);
   Q_INVOKABLE void openPairingSettings();
+  Q_INVOKABLE void setDiscovering(bool discovering);
+  Q_INVOKABLE void pairDevice(const QString& address);
+  Q_INVOKABLE void forgetDevice(const QString& address);
+  Q_INVOKABLE void setTrusted(const QString& address, bool trusted);
+  QVariantList GetAllDevices() const;
+  bool GetDiscovering() const;
 
  signals:
   void EnabledChanged();

@@ -166,6 +166,7 @@ void SystemTrayHandler::OnIconAdded(const QString& service) {
   icon_revisions_[service] = 0;
 
   auto* entry = new TrayIconItem(service, this);
+  entry->SetIconKey(key);
 
   // Load persisted visibility preference (default: visible).
   {
@@ -193,6 +194,7 @@ void SystemTrayHandler::OnIconAdded(const QString& service) {
   services_.append(service);
   entries_[service] = entry;
   endInsertRows();
+  emit itemsChanged();
   emit hiddenActiveCountChanged();
 }
 
@@ -209,11 +211,12 @@ void SystemTrayHandler::OnIconDeleted(const QString& service) {
 
   beginRemoveRows(QModelIndex(), row, row);
   services_.removeAt(row);
-  delete entries_.take(service);
+  entries_.take(service)->deleteLater();
   icon_revisions_.remove(service);
   icon_keys_.remove(service);
   user_hidden_.remove(service);
   endRemoveRows();
+  emit itemsChanged();
 
   if (key >= 0) {
     QWriteLocker locker(&images_lock_);
@@ -254,6 +257,17 @@ void SystemTrayHandler::OnEntryStatusChanged(const QString& service) {
   emit dataChanged(idx, idx, { IsVisibleRole, NeedsAttentionRole });
   emit hiddenActiveCountChanged();
 }
+
+QList<QObject*> SystemTrayHandler::Items() const {
+  QList<QObject*> items;
+  for (const QString& service : services_) {
+    if (TrayIconItem* entry = entries_.value(service, nullptr)) {
+      items.append(entry);
+    }
+  }
+  return items;
+}
+
 
 int SystemTrayHandler::IndexOf(const QString& service) const {
   return services_.indexOf(service);

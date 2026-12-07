@@ -130,7 +130,15 @@ QVariantList BatteryInfo::GetBuiltinBatteries() {
         ? FormatTimeRemaining(tte) : QStringLiteral("Unknown");
     }
 
+    // Raw values for frontends that format them themselves.
+    entry["state"] = state;
+    entry["percentage_exact"] = dev.property("Percentage").toDouble();
+    entry["energy_rate"] = dev.property("EnergyRate").toDouble();
+    entry["time_to_empty"] = dev.property("TimeToEmpty").toLongLong();
+    entry["time_to_full"] = dev.property("TimeToFull").toLongLong();
+
     double capacity = dev.property("Capacity").toDouble();
+    entry["capacity"] = capacity;
     entry["health"] = (capacity > 0.0)
       ? QString("%1%").arg(qRound(capacity))
       : QStringLiteral("Unknown");
