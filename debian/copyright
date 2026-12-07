@@ -1,0 +1,209 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: HuskyPanel
+Source: https://github.com/MarcusPy827/Husky-Panel
+
+Files: *
+Copyright: 2025-2026 MarcusPy827
+License: GPL-3+
+
+Files: res/shell/*
+Copyright: end-4 and the dots-hyprland contributors
+           2026 MarcusPy827
+License: GPL-3
+Comment: Derived from illogical-impulse, the Quickshell configuration of
+ https://github.com/end-4/dots-hyprland (commit cbd6bd02), and modified.
+ res/shell/NOTICE.md lists the changes.
+
+Files: res/shell/runtime/*
+Copyright: 2026 MarcusPy827
+License: GPL-3+
+
+Files: res/shell/flake/common/Icons.qml
+       res/shell/flake/services/Network.qml
+       res/shell/flake/services/Brightness.qml
+Copyright: caelestia-dots contributors
+           end-4 and the dots-hyprland contributors
+           2026 MarcusPy827
+License: GPL-3
+
+Files: res/shell/flake/common/functions/levendist.js
+Copyright: koeqaife
+           end-4 and the dots-hyprland contributors
+License: GPL-3
+
+Files: res/shell/flake/services/MprisController.qml
+Copyright: outfoxxed
+           end-4 and the dots-hyprland contributors
+           2026 MarcusPy827
+License: GPL-3
+Comment: Partly from https://git.outfoxxed.me/outfoxxed/nixnew, which has no
+ license; dots-hyprland states that its author is fine with redistribution.
+
+Files: res/shell/flake/common/functions/fuzzysort.js
+Copyright: 2018 Stephen Kamenar
+License: Expat
+
+Files: res/shell/flake/common/widgets/shapes/*
+Copyright: end-4
+           Knugel
+           The Android Open Source Project
+License: Apache-2.0
+Comment: rounded-polygon-qmljs (commit e31ec4cb), a port of rounded-polygon-ts,
+ itself a port of AndroidX graphics-shapes.
+
+Files: res/shell/assets/icons/*
+Copyright: end-4 and the dots-hyprland contributors
+License: GPL-3
+Comment: Logos of Linux distributions and online services. They are
+ trademarks of their respective owners.
+
+Files: res/fonts/material-symbols/*
+Copyright: Google LLC
+License: Apache-2.0
+
+Files: lib/3rdparty/abseil-cpp/*
+Copyright: The Abseil Authors
+License: Apache-2.0
+
+Files: lib/3rdparty/material-color-utilities/*
+Copyright: Google LLC
+License: Apache-2.0
+
+Files: lib/3rdparty/qwindowkit/*
+Copyright: Stdware Collections
+License: Apache-2.0
+
+Files: lib/3rdparty/qwindowkit/qmsetup/*
+Copyright: Stdware Collections
+License: Expat
+
+Files: lib/3rdparty/qwindowkit/qmsetup/src/syscmdline/*
+Copyright: 2023 SineStriker
+License: Expat
+
+Files: lib/3rdparty/gtest/*
+Copyright: 2008 Google Inc.
+License: BSD-3-Clause
+
+Files: lib/3rdparty/extra-cmake-modules/*
+Copyright: KDE contributors
+License: BSD-3-Clause
+
+Files: lib/3rdparty/layer-shell-qt/*
+Copyright: 2017-2018 Drew DeVault
+           2021 Aleix Pol Gonzalez
+           KDE contributors
+License: LGPL-2.1 or LGPL-3 or LicenseRef-KDE-Accepted-LGPL
+Comment: A few build and data files are BSD-3-Clause, CC0-1.0 or MIT; the
+ texts are in lib/3rdparty/layer-shell-qt/LICENSES.
+
+Files: lib/3rdparty/libdbusmenu/*
+Copyright: 2009 Canonical
+           LXQt contributors
+License: LGPL-2+
+
+Files: lib/3rdparty/pavucontrol-qt/*
+Copyright: 2006-2008 Lennart Poettering
+           2009 Colin Guthrie
+           LXQt contributors
+License: GPL-2+
+Comment: Kept for reference; it is neither built nor linked.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 3.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: LGPL-2+
+ This library is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Library General Public License as
+ published by the Free Software Foundation; either version 2 of the
+ License, or (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU Library General Public
+ License version 2 can be found in "/usr/share/common-licenses/LGPL-2".
+
+License: LGPL-2.1
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 2.1 can be found in "/usr/share/common-licenses/LGPL-2.1".
+
+License: LGPL-3
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 3 can be found in "/usr/share/common-licenses/LGPL-3".
+
+License: LicenseRef-KDE-Accepted-LGPL
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation; either version 3 of the license or (at your
+ option) any later version that is accepted by the membership of KDE e.V.
+ (or its successor approved by the membership of KDE e.V.), which shall act
+ as a proxy as defined in Section 6 of version 3 of the license.
+
+License: Apache-2.0
+ On Debian systems, the complete text of the Apache License version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ 3. Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.

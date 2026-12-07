@@ -127,9 +127,20 @@ VERSION 1.0.0
 
 <!-- USAGE EXAMPLES -->
 ## 如何使用
-状态栏的绝大多数功能都是很直截了当的，只需要点击状态栏上的图标，对应的弹窗就会飞出来，工具都在里面。
+本 Shell 包含状态栏、左右两个滑动侧边栏、通知弹窗、屏幕指示器（音量、亮度）和会话界面。点击状态栏左端打开左侧栏（AI 对话、翻译、动漫图库），点击右端打开右侧栏（快捷开关、滑块、通知、日历、待办、计时器、Wi-Fi/蓝牙/音频对话框）。右键托盘图标即可打开其菜单。
 
-唯一的隐藏设置项是托盘图标，你需要右键状态栏的空白部分，这里有一项「配置面板...」菜单，点开即可看到配置面板，您可以在这里选择您想要显示在系统托盘上的图标。
+QML 位于 `res/shell`（安装到 `share/husky-panel/shell`；可用 `FLAKE_SHELL_DIR` 指定其他位置），运行在项目内置的 `Flake.Runtime` 模块（`src/runtime`）之上，不依赖 Quickshell。设置保存在 `~/.config/flakeshell/config.json`。
+
+在合成器中将快捷键绑定到 IPC 命令，例如：
+```sh
+husky-panel ipc call sidebarRight toggle
+husky-panel ipc call sidebarLeft toggle
+husky-panel ipc call session toggle
+husky-panel ipc shortcut barToggle
+husky-panel ipc list            # 列出所有目标与快捷键
+```
+
+工作区、当前窗口标题和夜间模式在 Hyprland 下读取 Hyprland 的状态；其他环境下只显示一个工作区。当没有其他通知守护进程时，本 Shell 会接管 `org.freedesktop.Notifications`。
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 
@@ -202,6 +213,11 @@ VERSION 1.0.0
 * **libdbusmenu-lxqt**: lxqt.
 * **Extra CMake Modules**: KDE.
 * **KDE Frameworks 6**: KDE.
+* **illogical-impulse**（`res/shell` 中的 Shell，GPL-3.0）：end-4 及 dots-hyprland 贡献者。
+* **rounded-polygon-qmljs**（Apache-2.0）：end-4。
+* **fuzzysort**（MIT）：Stephen Kamenar。
+
+(*Shell 的来源、改动与许可证见 [res/shell/NOTICE.md](./res/shell/NOTICE.md)*)
 
 (*要获取完整的第三方库信息，请参阅[这里](./lib/3rdparty/VERSION.md)*)
 

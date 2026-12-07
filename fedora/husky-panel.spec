@@ -5,7 +5,8 @@ Name:           %{app_name}
 Version:        %{app_version}
 Release:        1%{?dist}
 Summary:        A monolithic bar for Linux desktop
-License:        GPL-3.0-only
+# The shell in res/shell bundles Apache-2.0 and MIT code; see its NOTICE.md.
+License:        GPL-3.0-only AND Apache-2.0 AND MIT
 URL:            https://github.com/MarcusPy827/Husky-Panel
 
 Source0:        %{app_name}-%{app_version}.tar.gz
@@ -37,6 +38,12 @@ Requires:       libdbusmenu-lxqt
 Requires:       kf6-kservice
 Requires:       pulseaudio-libs
 Requires:       glib2
+Requires:       qt6-qt5compat
+Recommends:     NetworkManager
+Recommends:     brightnessctl
+Recommends:     libnotify
+Suggests:       kf6-syntax-highlighting
+Suggests:       ddcutil
 
 %description
 HuskyPanel is a shell bar panel for Linux Wayland sessions, built with Qt 6 and
@@ -54,9 +61,10 @@ Plasma 6 / KWin.
 %cmake_install
 
 %files
-%license COPYING
+%license COPYING res/shell/NOTICE.md res/shell/licenses/MIT-fuzzysort.txt res/shell/licenses/Apache-2.0.txt
 %doc README.md CHANGELOG
 %{_bindir}/husky-panel
+%{_datadir}/husky-panel/
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog

@@ -132,9 +132,20 @@ Please read the build instructions:
 
 <!-- USAGE EXAMPLES -->
 ## Usage
-Most usage of this bar is pretty straight forward, you just click on the icons on the status bar and a flyout will pop out.
+The shell is a bar with two sliding sidebars, notification popups, on-screen indicators (volume, brightness) and a session screen. Click the left end of the bar for the left sidebar (AI chat, translator, anime boards) and the right end for the right sidebar (quick toggles, sliders, notifications, calendar, to-do, timer, Wi-Fi/Bluetooth/audio dialogs). Right-click a tray icon for its menu.
 
-The only hidden menu is for system tray icons. You need to right click on the spare space on the status bar, there is an option called "Configure panel...", that will open a new window, inside there is a system tray icon config, you may choose any items of the tray icons that you would like to hide.
+The QML lives in `res/shell` (installed to `share/husky-panel/shell`; set `FLAKE_SHELL_DIR` to use another copy). It runs on the in-tree `Flake.Runtime` module (`src/runtime`), with no Quickshell dependency. Settings are kept in `~/.config/flakeshell/config.json`.
+
+Bind keys in your compositor to the IPC commands, for example:
+```sh
+husky-panel ipc call sidebarRight toggle
+husky-panel ipc call sidebarLeft toggle
+husky-panel ipc call session toggle
+husky-panel ipc shortcut barToggle
+husky-panel ipc list            # every target and shortcut
+```
+
+Workspaces, the active window title and night light read Hyprland when it is running; elsewhere a single workspace is shown. The shell serves `org.freedesktop.Notifications` when no other notification daemon owns it.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -208,6 +219,11 @@ To contact me, please utilize the issue.
 * **libdbusmenu-lxqt**: lxqt.
 * **Extra CMake Modules**: KDE.
 * **KDE Frameworks 6**: KDE.
+* **illogical-impulse** (the shell in `res/shell`, GPL-3.0): end-4 and the dots-hyprland contributors.
+* **rounded-polygon-qmljs** (Apache-2.0): end-4.
+* **fuzzysort** (MIT): Stephen Kamenar.
+
+(*Origin, modifications and licenses of the shell are listed in [res/shell/NOTICE.md](./res/shell/NOTICE.md)*)
 
 (*To get full third party library information, please refer [this document](./lib/3rdparty/VERSION.md)*)
 

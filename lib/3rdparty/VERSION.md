@@ -88,3 +88,20 @@
 * **Check out date · 拉取日期**: Apr 12<sup>nd</sup>, 2026.
 * **License · 许可证**: GNU LIBRARY GENERAL PUBLIC LICENSE Version 2.
 * **Note · 备注**:  None | 无
+## illogical-impulse (dots-hyprland)
+* **Author · 原作者**: end-4 and the dots-hyprland contributors
+* **Repository · 原储存库**: https://github.com/end-4/dots-hyprland.git (`dots/.config/quickshell/ii`)
+* **Commit ID**: `cbd6bd02f80547431d0e68b095f1d3ae4aeab201`.
+* **Commit date · 提交日期**: Dec 6<sup>th</sup>, 2026.
+* **Check out date · 拉取日期**: Dec 6<sup>th</sup>, 2026.
+* **License · 许可证**: GNU GENERAL PUBLIC LICENSE Version 3.
+* **Note · 备注**: Lives in `res/shell`, not in this folder, and is modified (ported off Quickshell). See `res/shell/NOTICE.md` for the changes and for the third-party code it contains. | 位于 `res/shell` 而非本目录，且已修改（移除 Quickshell 依赖）。改动及其中包含的第三方代码见 `res/shell/NOTICE.md`。
+
+## rounded-polygon-qmljs
+* **Author · 原作者**: end-4
+* **Repository · 原储存库**: https://github.com/end-4/rounded-polygon-qmljs.git
+* **Commit ID**: `e31ec4cb4ebf6a46b267f5c42eabf6874916fa16`.
+* **Commit date · 提交日期**: Feb 15<sup>th</sup>, 2026.
+* **Check out date · 拉取日期**: Dec 6<sup>th</sup>, 2026.
+* **License · 许可证**: Apache License Version 2.0.
+* **Note · 备注**: Lives in `res/shell/flake/common/widgets/shapes`, unmodified (a `qmldir` was added, the examples were left out). | 位于 `res/shell/flake/common/widgets/shapes`，未修改（仅新增 `qmldir`，未包含示例）。
