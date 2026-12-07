@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // From illogical-impulse (end-4/dots-hyprland @ cbd6bd02), modified for
-// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime.
+// HuskyPanel in December 2026: ported from Quickshell to Flake.Runtime; pins
+// by pinKey.
 // See NOTICE.md in the shell directory.
 
 pragma ComponentBehavior: Bound
@@ -56,7 +57,7 @@ MouseArea {
         sourceComponent: SysTrayMenu {
             Component.onCompleted: this.open();
             trayItemMenuHandle: root.item.menu
-            trayItemId: root.item.id
+            trayItemId: root.item.pinKey
             anchor {
                 window: root.Window.window
                 item: root

@@ -37,6 +37,9 @@ class TrayIconItem : public QObject {
   Q_OBJECT
   // QML-facing view of the item (mirrors a StatusNotifierItem).
   Q_PROPERTY(QString id READ GetAppId NOTIFY TooltipChanged)
+  // What the shell pins the item by: the Id, or for the Id every Chromium
+  // and Electron app shares, the program and the Id ("qq:chrome_status_icon_1").
+  Q_PROPERTY(QString pinKey READ GetPinKey CONSTANT)
   Q_PROPERTY(QString title READ GetTitle NOTIFY TooltipChanged)
   Q_PROPERTY(QString tooltipTitle READ GetTooltip NOTIFY TooltipChanged)
   Q_PROPERTY(QString tooltipDescription READ GetTooltipDescription
@@ -57,6 +60,7 @@ class TrayIconItem : public QObject {
   QString GetRealService() const { return real_service_; }
   QString GetTitle() const { return title_; }
   QString GetAppId() const { return app_id_; }
+  QString GetPinKey() const { return pin_key_; }
   QString GetTooltip() const { return tooltip_; }
   bool IsVisible() const { return status_ != QLatin1String("Passive"); }
   bool NeedsAttention() const {
@@ -96,6 +100,7 @@ class TrayIconItem : public QObject {
   QImage icon_image_;
   QString title_;
   QString app_id_;
+  QString pin_key_;
   QString tooltip_;
   QString status_ = QStringLiteral("Active");
 

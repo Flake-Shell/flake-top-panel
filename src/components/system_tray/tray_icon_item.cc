@@ -26,7 +26,11 @@
 #include <QDBusVariant>
 #include <QDBusArgument>
 #include <QDBusObjectPath>
+#include <QDBusConnectionInterface>
+#include <QDir>
+#include <QFileInfo>
 #include <QIcon>
+#include <QRegularExpression>
 
 #include "absl/log/log.h"
 #include "absl/strings/str_cat.h"
@@ -38,6 +42,42 @@
 namespace panel {
 namespace frontend {
 namespace {
+
+// Chromium and Electron give every app's tray icon the same Id.
+bool IsGenericId(const QString& id) {
+  static const QRegularExpression generic(
+    QStringLiteral("^chrome_status_icon_\\d+$"));
+  return id.isEmpty() || generic.match(id).hasMatch();
+}
+
+// Names the program that owns a D-Bus service: its executable, or for a
+// shared Electron runtime the app it runs. Empty where /proc is missing.
+QString OwnerAppName(const QString& service) {
+  const QDBusConnectionInterface* bus =
+    QDBusConnection::sessionBus().interface();
+  if (bus == nullptr) return QString();
+  const QDBusReply<uint> pid = bus->servicePid(service);
+  if (!pid.isValid() || pid.value() == 0) return QString();
+  const QString proc = QStringLiteral("/proc/%1/").arg(pid.value());
+  const QString exe =
+    QFileInfo(QFileInfo(proc + QStringLiteral("exe")).symLinkTarget())
+      .fileName();
+  if (!exe.startsWith(QLatin1String("electron"))) return exe;
+
+  // electron [options] /usr/lib/<app>/app.asar ...
+  QFile cmdline(proc + QStringLiteral("cmdline"));
+  if (!cmdline.open(QIODevice::ReadOnly)) return exe;
+  const QList<QByteArray> args = cmdline.readAll().split('\0');
+  for (qsizetype i = 1; i < args.size(); ++i) {
+    const QString arg = QString::fromLocal8Bit(args.at(i));
+    if (arg.isEmpty() || arg.startsWith('-')) continue;
+    const QFileInfo app(arg);
+    const bool bundle = app.suffix() == QLatin1String("asar") ||
+      app.fileName() == QLatin1String("app");
+    return bundle ? app.dir().dirName() : app.fileName();
+  }
+  return exe;
+}
 
 QImage OverrideDarkIcons(const QImage& input) {
   if (input.isNull()) return input;
@@ -117,6 +157,11 @@ TrayIconItem::TrayIconItem(const QString& service, QObject* parent)
 
   title_  = dbus_->property("Title").toString();
   app_id_ = dbus_->property("Id").toString();
+  pin_key_ = app_id_;
+  if (IsGenericId(app_id_)) {
+    const QString owner = OwnerAppName(real_service_);
+    if (!owner.isEmpty()) pin_key_ = owner + QLatin1Char(':') + app_id_;
+  }
 
   UpdateIcon();
   UpdateTooltip();
