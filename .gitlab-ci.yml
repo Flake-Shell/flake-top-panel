@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------
-# GitLab CI — Build RPM packages for Fedora
+# GitLab CI — Build the Fedora, Debian and Arch Linux packages
 # ---------------------------------------------------------------
 
 variables:
@@ -8,6 +8,7 @@ variables:
   # Keep in sync with debian/changelog, fedora/flake-top-panel.spec and arch/PKGBUILD.
   APP_VERSION: "1.0.1"
   GIT_SUBMODULE_STRATEGY: recursive
+  DEBIAN_FRONTEND: noninteractive
 
 stages:
   - build
@@ -26,22 +27,21 @@ build:rpm:fedora:
     - dnf install -y
         rpm-build
         rpmdevtools
-        cmake
         gcc-c++
         git
+        pkgconf-pkg-config
         wayland-devel
-        wayland-protocols-devel
-        libxkbcommon-devel
+        libxcb-devel
         qt6-qtbase-devel
-        qt6-qtbase-private-devel
+        qt6-qtdeclarative-devel
         qt6-qtwayland-devel
-        qt6-qttools-devel
         layer-shell-qt-devel
         libdbusmenu-lxqt-devel
         kf6-kservice-devel
-        extra-cmake-modules
         pulseaudio-libs-devel
-        libxcb-devel
+        glib2-devel
+    # Bazel is not packaged for Fedora.
+    - scripts/install_bazelisk.sh
 
   script:
     # ---- Create source tarball using git archive ----
@@ -101,22 +101,21 @@ build:rpm:fedora:aarch64:
     - dnf install -y
         rpm-build
         rpmdevtools
-        cmake
         gcc-c++
         git
+        pkgconf-pkg-config
         wayland-devel
-        wayland-protocols-devel
-        libxkbcommon-devel
+        libxcb-devel
         qt6-qtbase-devel
-        qt6-qtbase-private-devel
+        qt6-qtdeclarative-devel
         qt6-qtwayland-devel
-        qt6-qttools-devel
         layer-shell-qt-devel
         libdbusmenu-lxqt-devel
         kf6-kservice-devel
-        extra-cmake-modules
         pulseaudio-libs-devel
-        libxcb-devel
+        glib2-devel
+    # Bazel is not packaged for Fedora.
+    - scripts/install_bazelisk.sh
 
   script:
     - TARBALL_NAME="${APP_NAME}-${APP_VERSION}"
@@ -164,16 +163,10 @@ build:deb:debian:
   before_script:
     - apt-get update
     - apt-get install -y --no-install-recommends
-        git devscripts dpkg-dev debhelper
-        build-essential cmake pkg-config
-        libwayland-dev wayland-protocols libxkbcommon-dev
-        qt6-base-dev qt6-base-private-dev
-        qt6-declarative-dev qt6-declarative-private-dev
-        qt6-wayland-dev qt6-wayland-private-dev qt6-wayland-dev-tools
-        qt6-tools-dev
-        libkf6service-dev extra-cmake-modules
-        liblayershellqtinterface-dev
-        libpulse-dev
+        ca-certificates curl git devscripts dpkg-dev debhelper build-essential
+    - apt-get build-dep -y ./
+    # Debian ships no recent Bazel.
+    - scripts/install_bazelisk.sh
 
   script:
     - chmod +x debian/rules
@@ -200,16 +193,10 @@ build:deb:debian:arm64:
   before_script:
     - apt-get update
     - apt-get install -y --no-install-recommends
-        git devscripts dpkg-dev debhelper
-        build-essential cmake pkg-config
-        libwayland-dev wayland-protocols libxkbcommon-dev
-        qt6-base-dev qt6-base-private-dev
-        qt6-declarative-dev qt6-declarative-private-dev
-        qt6-wayland-dev qt6-wayland-private-dev qt6-wayland-dev-tools
-        qt6-tools-dev
-        libkf6service-dev extra-cmake-modules
-        liblayershellqtinterface-dev
-        libpulse-dev
+        ca-certificates curl git devscripts dpkg-dev debhelper build-essential
+    - apt-get build-dep -y ./
+    # Debian ships no recent Bazel.
+    - scripts/install_bazelisk.sh
 
   script:
     - chmod +x debian/rules
@@ -281,6 +268,8 @@ build:pkg:arch:aarch64:
     - sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
     - pacman -Syu --noconfirm --needed
     - pacman -S --noconfirm --needed base-devel git
+    # Arch packages Bazel for x86_64 only (makedepends_x86_64).
+    - scripts/install_bazelisk.sh
 
     - useradd -m builder
     - "echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder"

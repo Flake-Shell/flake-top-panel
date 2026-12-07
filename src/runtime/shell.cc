@@ -121,7 +121,7 @@ Shell* Shell::Instance() {
  * @details Lookup order: the @c FLAKE_SHELL_DIR environment variable, the
  *          installed data directory next to the executable
  *          (<prefix>/share/flake-top-panel/shell), the XDG data directories and
- *          finally the source tree the binary was built from.
+ *          finally the Bazel runfiles of the binary, which link to res/shell.
  * @return (QString) Absolute path of the directory containing shell.qml.
  */
 
@@ -143,8 +143,14 @@ QString Shell::ResolveShellRoot() {
     if (has_shell(candidate)) return candidate;
   }
 
-  const QString source_dir = QStringLiteral(FLAKE_SHELL_SOURCE_DIR);
-  if (has_shell(source_dir)) return source_dir;
+  // `bazel run //:flake-top-panel`: the shell is in the runfiles, which link
+  // back to res/shell in the source tree.
+  QString runfiles = qEnvironmentVariable("RUNFILES_DIR");
+  if (runfiles.isEmpty()) {
+    runfiles = QCoreApplication::applicationFilePath() + ".runfiles";
+  }
+  const QString from_runfiles = runfiles + "/_main/res/shell";
+  if (has_shell(from_runfiles)) return from_runfiles;
 
   LOG(ERROR) << absl::StrCat("Could not locate the shell directory. Set ",
     "FLAKE_SHELL_DIR to the directory that holds shell.qml.");

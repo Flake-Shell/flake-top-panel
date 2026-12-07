@@ -26,11 +26,9 @@
 #include "src/runtime/shell.h"
 #include "src/utils/layer_shell_helper/xorg_panel_helper.h"
 
-#ifdef HUSKY_USE_VENDORED_LAYERSHELLQT
-#include "lib/3rdparty/layer-shell-qt/src/interfaces/window.h"
-#else
+// The system's LayerShellQt, or lib/3rdparty/layer-shell-qt with
+// --//:vendored_layershellqt.
 #include <LayerShellQt/window.h>
-#endif
 
 namespace panel {
 namespace runtime {

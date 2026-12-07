@@ -24,7 +24,9 @@
 #include <QImage>
 #include <QDBusInterface>
 
-#include "lib/3rdparty/libdbusmenu/src/dbusmenuimporter.h"
+// libdbusmenu-lxqt: the system's, or lib/3rdparty/libdbusmenu with
+// --//:vendored_dbusmenu.
+#include <dbusmenuimporter.h>
 
 namespace panel {
 namespace frontend {

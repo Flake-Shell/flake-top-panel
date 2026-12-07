@@ -2,24 +2,18 @@ Source: flake-top-panel
 Section: utils
 Priority: optional
 Maintainer: CharOfString <root@charofstring.cc>
+# Also needs a recent bazel on PATH: see debian/rules.
 Build-Depends: debhelper-compat (= 13),
- cmake,
  build-essential,
- pkg-config,
+ pkgconf | pkg-config,
  libwayland-dev,
- wayland-protocols,
- libxkbcommon-dev,
+ libxcb1-dev,
  qt6-base-dev,
- qt6-base-private-dev,
  qt6-declarative-dev,
- qt6-declarative-private-dev,
  qt6-wayland-dev,
- qt6-wayland-private-dev,
  qt6-wayland-dev-tools | qt6-base-dev-tools (>= 6.10),
- qt6-tools-dev,
  libkf6service-dev,
- extra-cmake-modules,
- liblayershellqtinterface-dev (>= 6) | qt6-wayland-private-dev (>= 6.9),
+ liblayershellqtinterface-dev (>= 6),
  libglib2.0-dev,
  libpulse-dev
 Standards-Version: 4.6.2

@@ -1,0 +1,51 @@
+"""flake-top-panel: an integrated top bar that brings the look of Illogical Impulse."""
+
+module(
+    name = "flake_top_panel",
+    version = "1.0.2",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+# Vendored in lib/3rdparty; both ship their own Bazel modules.
+bazel_dep(name = "abseil-cpp")
+local_path_override(
+    module_name = "abseil-cpp",
+    path = "lib/3rdparty/abseil-cpp",
+)
+
+bazel_dep(name = "googletest", dev_dependency = True)
+local_path_override(
+    module_name = "googletest",
+    path = "lib/3rdparty/gtest",
+)
+
+# Qt 6, KF6, Wayland, PulseAudio, GIO and XCB from the system.
+system_libs = use_repo_rule("//bazel:system_libs.bzl", "system_libs")
+
+system_libs(name = "system_libs")
+
+# Vendored libraries without a Bazel build of their own; their BUILD files
+# live in third_party/ so that lib/3rdparty stays as upstream ships it.
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+new_local_repository(
+    name = "material_color_utilities",
+    build_file = "//third_party:material_color_utilities.BUILD",
+    path = "lib/3rdparty/material-color-utilities",
+)
+
+new_local_repository(
+    name = "libdbusmenu",
+    build_file = "//third_party:libdbusmenu.BUILD",
+    path = "lib/3rdparty/libdbusmenu",
+)
+
+new_local_repository(
+    name = "layer_shell_qt",
+    build_file = "//third_party:layer_shell_qt.BUILD",
+    path = "lib/3rdparty/layer-shell-qt",
+)

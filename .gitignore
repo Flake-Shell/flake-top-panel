@@ -1,6 +1,10 @@
 # Build files
 build/*
 
+# Bazel output links and per-user settings
+/bazel-*
+/user.bazelrc
+
 # Layershell-Qt
 lib/3rdparty/layershell-qt/build/*
 lib/3rdparty/layershell-qt/.reuse/*

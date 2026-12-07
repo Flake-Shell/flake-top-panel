@@ -1,24 +1,26 @@
-# Fedora 43 development container for HuskyPanel
+# Fedora 43 development container for flake-top-panel
 FROM fedora:43
 
 # ── Build dependencies (mirrors fedora/flake-top-panel.spec) ──────────────────
 RUN dnf install -y \
-        cmake \
         gcc-c++ \
-        ninja-build \
-        pkgconfig\(wayland-client\) \
-        pkgconfig\(wayland-protocols\) \
-        pkgconfig\(xkbcommon\) \
+        pkgconf-pkg-config \
+        wayland-devel \
+        libxcb-devel \
         qt6-qtbase-devel \
-        qt6-qtbase-private-devel \
+        qt6-qtdeclarative-devel \
         qt6-qtwayland-devel \
-        qt6-qttools-devel \
         layer-shell-qt-devel \
         libdbusmenu-lxqt-devel \
         kf6-kservice-devel \
-        extra-cmake-modules \
+        pulseaudio-libs-devel \
+        glib2-devel \
         which \
     && dnf clean all
+
+# ── Bazel (through Bazelisk, which runs the version in .bazelversion) ────────
+COPY scripts/install_bazelisk.sh /tmp/install_bazelisk.sh
+RUN /tmp/install_bazelisk.sh && rm /tmp/install_bazelisk.sh
 
 # ── Dev tools ────────────────────────────────────────────────────────────────
 RUN dnf install -y \

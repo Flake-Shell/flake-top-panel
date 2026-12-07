@@ -77,7 +77,6 @@ To contact me, please utilize the issue.
 * **Qmsetup**: Stdware Collections.
 * **Syscmdline**: SineStriker.
 * **libdbusmenu-lxqt**: lxqt.
-* **Extra CMake Modules**: KDE.
 * **KDE Frameworks 6**: KDE.
 * **illogical-impulse** (the shell in `res/shell`, GPL-3.0): end-4 and the dots-hyprland contributors.
 * **rounded-polygon-qmljs** (Apache-2.0): end-4.

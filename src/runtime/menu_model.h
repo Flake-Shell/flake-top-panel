@@ -18,6 +18,7 @@
 #ifndef SRC_RUNTIME_MENU_MODEL_H_
 #define SRC_RUNTIME_MENU_MODEL_H_
 
+#include <QAction>
 #include <QHash>
 #include <QIcon>
 #include <QObject>
@@ -27,7 +28,6 @@
 
 #include "src/runtime/models.h"
 
-class QAction;
 class QMenu;
 
 namespace panel {

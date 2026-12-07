@@ -20,18 +20,16 @@ depends=(
     'libpulse'
     'glib2'
     'qt6-5compat'
+    'libxcb'
 )
 makedepends=(
-    'cmake'
-    'extra-cmake-modules'
-    'qt6-tools'
+    'pkgconf'
     'wayland'
-    'wayland-protocols'
-    'libxkbcommon'
-    'git'
 )
+# Arch packages Bazel for x86_64 only: elsewhere (Arch Linux ARM) put bazel, or
+# Bazelisk (see scripts/install_bazelisk.sh), on PATH.
+makedepends_x86_64=('bazel')
 optdepends=(
-    'libxcb: X11/Xorg session support'
     'syntax-highlighting: code highlighting in the AI chat sidebar'
     'networkmanager: Wi-Fi list in the right sidebar (nmcli)'
     'brightnessctl: brightness slider'
@@ -39,6 +37,8 @@ optdepends=(
     'libnotify: notifications sent by the shell itself (notify-send)'
     'hyprland: workspaces, active window and night light under Hyprland'
 )
+# Release builds carry no debug info, so there is nothing for a -debug package.
+options=('!debug')
 # Build straight from this repository's source tree (the parent of the
 # directory holding this PKGBUILD) instead of downloading a remote tarball.
 source=()
@@ -49,16 +49,20 @@ _srcroot() {
 }
 
 build() {
-    cmake -B build -S "$(_srcroot)" \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/usr \
-        -DINSTALL_KWIN_PLUGIN=ON
-    cmake --build build
+    cd "$(_srcroot)"
+    bazel build --config=release //:install
+}
+
+check() {
+    cd "$(_srcroot)"
+    bazel test --config=release //...
 }
 
 package() {
-    DESTDIR="$pkgdir" cmake --install build
-    install -Dm644 "$(_srcroot)/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
-    install -Dm644 "$(_srcroot)/NOTICE.md" "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
-    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/shell" "$(_srcroot)"/res/shell/licenses/*
+    cd "$(_srcroot)"
+    bazel run --config=release //:install -- --prefix=/usr --destdir="$pkgdir"
+    bazel shutdown
+    install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+    install -Dm644 NOTICE.md "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/shell" res/shell/licenses/*
 }

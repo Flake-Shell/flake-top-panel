@@ -77,10 +77,6 @@ Files: lib/3rdparty/gtest/*
 Copyright: 2008 Google Inc.
 License: BSD-3-Clause
 
-Files: lib/3rdparty/extra-cmake-modules/*
-Copyright: KDE contributors
-License: BSD-3-Clause
-
 Files: lib/3rdparty/layer-shell-qt/*
 Copyright: 2017-2018 Drew DeVault
            2021 Aleix Pol Gonzalez

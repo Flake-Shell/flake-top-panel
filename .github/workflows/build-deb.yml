@@ -42,7 +42,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            ca-certificates git devscripts dpkg-dev debhelper build-essential
+            ca-certificates curl git devscripts dpkg-dev debhelper build-essential
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,6 +51,10 @@ jobs:
 
       - name: Install build dependencies
         run: apt-get build-dep -y ./
+
+      # Debian and Ubuntu ship no recent Bazel.
+      - name: Install Bazel
+        run: scripts/install_bazelisk.sh
 
       - name: Tag the version with the distribution
         env:
