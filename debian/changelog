@@ -1,3 +1,7 @@
+flake-top-panel (1.0.4-2) stable; urgency=high
+  * Fixed the build with LayerShellQt older than 6.6.
+ -- CharOfString <root@charofstring.cc>  Tue, 08 Dec 2026 04:15:47 -0600
+
 flake-top-panel (1.0.4-1) stable; urgency=high
   * Port ii's search launcher and bind it to Super.
   * Fixed blury battery icon.
