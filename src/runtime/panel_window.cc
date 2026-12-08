@@ -30,8 +30,38 @@
 // --//:vendored_layershellqt.
 #include <LayerShellQt/window.h>
 
+#include <type_traits>
+#include <utility>
+
 namespace panel {
 namespace runtime {
+
+namespace {
+
+// LayerShellQt 6.6 replaced screenConfiguration with screen and
+// wantsToBeOnActiveScreen; older ones (Debian trixie) only have the former.
+template <typename W, typename = void>
+struct HasActiveScreenApi : std::false_type {};
+
+template <typename W>
+struct HasActiveScreenApi<W, std::void_t<decltype(
+    std::declval<W&>().setWantsToBeOnActiveScreen(true))>>
+    : std::true_type {};
+
+// Puts the layer surface on @p screen, or lets the compositor choose the
+// output when it is null.
+template <typename W>
+void ChooseLayerScreen(W* surface, QScreen* screen) {
+  if constexpr (HasActiveScreenApi<W>::value) {
+    surface->setWantsToBeOnActiveScreen(screen == nullptr);
+    surface->setScreen(screen);
+  } else {
+    surface->setScreenConfiguration(screen != nullptr
+      ? W::ScreenFromQWindow : W::ScreenFromCompositor);
+  }
+}
+
+}  // namespace
 
 /* ---------- Region ---------- */
 
@@ -270,15 +300,11 @@ void PanelWindow::PrepareSurface() {
 
 void PanelWindow::ApplyScreenChoice() {
   if (layer_surface_ == nullptr) return;
-  if (HasExplicitScreen()) {
-    layer_surface_->setWantsToBeOnActiveScreen(false);
-    layer_surface_->setScreen(QWindow::screen());
-  } else {
-    // Created without an output: the compositor picks one (FlakeWM: the
-    // output under the pointer), each time the window is shown again.
-    layer_surface_->setScreen(nullptr);
-    layer_surface_->setWantsToBeOnActiveScreen(true);
-  }
+  // Without a screen the surface is created without an output and the
+  // compositor picks one (FlakeWM: the output under the pointer), each time
+  // the window is shown again.
+  ChooseLayerScreen(layer_surface_,
+    HasExplicitScreen() ? QWindow::screen() : nullptr);
 }
 
 void PanelWindow::ApplyLayerState() {
