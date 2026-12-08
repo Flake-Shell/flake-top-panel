@@ -17,10 +17,16 @@
 
 #include "src/runtime/desktop_entries.h"
 
+#include <QDir>
+#include <QDirIterator>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSet>
+#include <QStandardPaths>
 
 #include <KSycoca>
+
+#include "absl/log/log.h"
 
 namespace panel {
 namespace runtime {
@@ -36,6 +42,39 @@ QString StripDesktop(QString id) {
 QStringList SplitExec(QString exec) {
   exec.remove(QRegularExpression(QStringLiteral("%[fFuUdDnNickvm]")));
   return QProcess::splitCommand(exec.trimmed());
+}
+
+// Reads the applications from the desktop files themselves, in XDG order
+// (the first file of an ID wins). KService before 6.32 only indexes the
+// applications of the XDG menu: with no applications.menu (no
+// XDG_MENU_PREFIX, only prefixed menus installed, as on Ubuntu outside
+// Plasma) KSycoca lists none.
+QList<QPair<QString, KService::Ptr>> ScanApplications() {
+  QList<QPair<QString, KService::Ptr>> found;
+  QSet<QString> seen;
+  const QStringList dirs =
+    QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
+  for (const QString& dir : dirs) {
+    const QDir base(dir);
+    QDirIterator it(dir, {QStringLiteral("*.desktop")}, QDir::Files,
+      QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
+    while (it.hasNext()) {
+      const QString path = it.next();
+      // The desktop file ID: the path below applications/, '/' as '-'.
+      QString id = base.relativeFilePath(path);
+      id.replace(QLatin1Char('/'), QLatin1Char('-'));
+      if (seen.contains(id)) continue;
+      seen.insert(id);
+      KService::Ptr service(new KService(path));
+      // Hidden=true deletes the ID, so it still shadows later files.
+      if (!service->isValid() || service->isDeleted() ||
+          !service->isApplication()) {
+        continue;
+      }
+      found.append({StripDesktop(id), service});
+    }
+  }
+  return found;
 }
 
 void Launch(QStringList argv, bool terminal, const QString& directory) {
@@ -69,9 +108,10 @@ void DesktopAction::execute() {
 
 /* ---------- DesktopEntry ---------- */
 
-DesktopEntry::DesktopEntry(const KService::Ptr& service, QObject* parent)
+DesktopEntry::DesktopEntry(const KService::Ptr& service, QObject* parent,
+    const QString& id)
     : QObject(parent), service_(service),
-      id_(StripDesktop(service->storageId())) {
+      id_(id.isEmpty() ? StripDesktop(service->storageId()) : id) {
   for (const KServiceAction& action : service->actions()) {
     if (action.noDisplay() || action.isSeparator()) continue;
     actions_.append(new DesktopAction(action, service->terminal(),
@@ -106,6 +146,18 @@ void DesktopEntries::Rebuild() {
     auto* entry = new DesktopEntry(service, this);
     entries_.append(entry);
     objects.append(entry);
+  }
+  if (entries_.isEmpty()) {
+    const auto scanned = ScanApplications();
+    if (!scanned.isEmpty()) {
+      LOG(WARNING) << "KSycoca lists no applications (no applications.menu?);"
+        " read " << scanned.size() << " desktop files directly.";
+    }
+    for (const auto& [id, service] : scanned) {
+      auto* entry = new DesktopEntry(service, this, id);
+      entries_.append(entry);
+      objects.append(entry);
+    }
   }
   applications_->Set(objects);
   for (DesktopEntry* entry : old) entry->deleteLater();

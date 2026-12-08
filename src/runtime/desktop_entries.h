@@ -85,7 +85,9 @@ class DesktopEntry : public QObject {
   Q_PROPERTY(QList<QObject*> actions READ Actions CONSTANT)
 
  public:
-  DesktopEntry(const KService::Ptr& service, QObject* parent);
+  /** @p id is the desktop file ID; empty takes the service's own. */
+  DesktopEntry(const KService::Ptr& service, QObject* parent,
+    const QString& id = QString());
 
   QString Id() const { return id_; }
   QString Name() const { return service_->name(); }
