@@ -116,14 +116,24 @@ void ShellWindow::SetScreenObject(QObject* object) {
   } else if (auto* screen = qobject_cast<QScreen*>(object)) {
     target = screen;
   }
-  if (target == nullptr || target == QWindow::screen()) return;
+  // No screen (null or undefined) leaves the choice to the compositor.
+  const bool explicit_screen = target != nullptr;
+  if (explicit_screen == explicit_screen_ &&
+      (target == nullptr || target == QWindow::screen())) {
+    return;
+  }
+  explicit_screen_ = explicit_screen;
+  auto apply = [this, target]() {
+    if (target != nullptr) setScreen(target);
+    ApplyScreenChoice();
+  };
   if (prepared_ && isVisible()) {
     // A layer surface is bound to its output: recreate it on the new one.
     QWindow::setVisible(false);
-    setScreen(target);
+    apply();
     QWindow::setVisible(true);
   } else {
-    setScreen(target);
+    apply();
   }
   emit screenObjectChanged();
   if (completed_) ApplySize();
@@ -253,10 +263,22 @@ void PanelWindow::PrepareSurface() {
     return;
   }
   layer_surface_->setScope(namespace_);
-  layer_surface_->setScreenConfiguration(
-    LayerShellQt::Window::ScreenFromQWindow);
+  ApplyScreenChoice();
   layer_surface_->setCloseOnDismissed(false);
   ApplyLayerState();
+}
+
+void PanelWindow::ApplyScreenChoice() {
+  if (layer_surface_ == nullptr) return;
+  if (HasExplicitScreen()) {
+    layer_surface_->setWantsToBeOnActiveScreen(false);
+    layer_surface_->setScreen(QWindow::screen());
+  } else {
+    // Created without an output: the compositor picks one (FlakeWM: the
+    // output under the pointer), each time the window is shown again.
+    layer_surface_->setScreen(nullptr);
+    layer_surface_->setWantsToBeOnActiveScreen(true);
+  }
 }
 
 void PanelWindow::ApplyLayerState() {

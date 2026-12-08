@@ -267,9 +267,15 @@ class ShellWindow : public QQuickWindow, public QQmlParserStatus {
   virtual void PrepareSurface() {}
   // Called when the implicit size changes.
   virtual void ApplySize();
+  // Called when `screen` is set or cleared, with the window hidden.
+  virtual void ApplyScreenChoice() {}
+  // Whether QML chose the screen; otherwise the compositor places the
+  // window, on the output the user is on.
+  bool HasExplicitScreen() const { return explicit_screen_; }
   void UpdateMask();
 
  private:
+  bool explicit_screen_ = false;
   bool want_visible_ = false;
   bool completed_ = false;
   bool prepared_ = false;
@@ -324,6 +330,7 @@ class PanelWindow : public ShellWindow {
 
  protected:
   void PrepareSurface() override;
+  void ApplyScreenChoice() override;
   void ApplySize() override;
 
  private:
