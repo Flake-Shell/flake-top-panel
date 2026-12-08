@@ -1,7 +1,7 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 
 pkgname=flake-top-panel
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="An integrated top bar that brings the look of Illogical Impulse"
 arch=('x86_64' 'aarch64')

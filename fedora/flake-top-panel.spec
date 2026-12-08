@@ -1,5 +1,5 @@
 %global app_name    flake-top-panel
-%global app_version 1.0.3
+%global app_version 1.0.4
 
 Name:           %{app_name}
 Version:        %{app_version}
@@ -76,6 +76,11 @@ bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildro
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
+* Wed Dec 12 2026 CharOfString <root@charofstring.cc> - 1.0.3-1
+- Port ii's search launcher and bind it to Super.
+- Fixed blury battery icon.
+- Added multi-screen support.
+
 * Tue Apr 21 2026 CharOfString <root@charofstring.cc> - 1.0.3-1
 - Removed reload topbar & Hyprland button from quick settings.
 - Adapted Gamma control for FlakeWM.
