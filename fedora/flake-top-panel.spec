@@ -3,7 +3,7 @@
 
 Name:           %{app_name}
 Version:        %{app_version}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        An integrated top bar that brings the look of Illogical Impulse
 # The shell in res/shell bundles Apache-2.0 and MIT code; see NOTICE.md.
 License:        GPL-3.0-only AND Apache-2.0 AND MIT
@@ -76,6 +76,9 @@ bazel run --config=release //:install -- --prefix=%{_prefix} --destdir=%{buildro
 %{_datadir}/kwin/scripts/marcus-app-bridge/
 
 %changelog
+* Tue Dec 08 2026 CharOfString <root@charofstring.cc> - 1.0.4-3
+- Find applications when KSycoca lists none (no applications.menu).
+
 * Tue Dec 08 2026 CharOfString <root@charofstring.cc> - 1.0.4-2
 - Fixed the build with LayerShellQt older than 6.6.
 
